@@ -5,9 +5,11 @@ This mod adds in several unique density functions that lets you accomplish more 
 The namespace used for all of these is `more_dfs`, and will be referenced repeatedly in the following examples.
 
 
-## Functions
+# Functions
 
-### Ceil
+Here are the functions, with their inputs (named and described) and their outputs explained, along with an actual example of a `density_function`.
+
+## Ceil
 Inputs:   
 
    `input:` A Density Function (in-line, or reference) *OR* a Constant Value   
@@ -25,7 +27,7 @@ Example:
 ```
 
 
-### Floor
+## Floor
 Inputs:   
 
    `input:` A Density Function (in-line, or reference) *OR* a Constant Value   
@@ -43,7 +45,7 @@ Example:
 ```
 
 
-### Round
+## Round
 Inputs:   
 
    `input:` A Density Function (in-line, or reference) *OR* a Constant Value   
@@ -61,7 +63,7 @@ Example:
 ```
 
 
-### X-Coord
+## X-Coord
 
 Output:   
 
@@ -74,7 +76,7 @@ Example:
 }
 ```
 
-### Y-Coord
+## Y-Coord
 
 Output:   
 
@@ -88,7 +90,7 @@ Example:
 ```
 *Note that this can be done using the vanilla `"minecraft:y"` density function, but this is just a `y_clamped_gradient`. I would assume this is faster.*
 
-### Z-Coord
+## Z-Coord
 
 Output:   
 
@@ -101,7 +103,7 @@ Example:
 }
 ```
 
-### X Clamped Gradient
+## X Clamped Gradient
 Inputs:   
 
    `from_x:` An integer between -30,000,000 and 30,000,000   
@@ -126,7 +128,7 @@ Example:
 
 ```
 
-### Z Clamped Gradient
+## Z Clamped Gradient
 Inputs:   
 
    `from_z:` An integer between -30,000,000 and 30,000,000   
@@ -153,7 +155,7 @@ Example:
 
 
 
-### Sine
+## Sine
 Inputs:   
 
    `input:` A Density Function (in-line, or reference) *OR* a Constant Value   
@@ -171,7 +173,7 @@ Example:
 ```
 
 
-### Square Root
+## Square Root
 Inputs:   
 
    `input:` A Density Function (in-line, or reference) *OR* a Constant Value   
@@ -189,7 +191,7 @@ Example:
 ```
 
 
-### Reciprocal
+## Reciprocal
 Inputs:   
 
    `input:` A Density Function (in-line, or reference) *OR* a Constant Value   
@@ -216,7 +218,7 @@ Example:
 ```
 
 
-### Floor Division
+## Floor Division
 Inputs:   
 
    `dividend:` A Density Function (in-line, or reference) *OR* a Constant Value   
@@ -246,7 +248,7 @@ Example:
 ```
 
 
-### Power
+## Power
 Inputs:   
 
    `base:` A Density Function (in-line, or reference) *OR* a Constant Value   
@@ -266,7 +268,7 @@ Example:
 ```
 
 
-### Modulo
+## Modulo
 Inputs:   
 
    `dividend:` A Density Function (in-line, or reference) *OR* a Constant Value   
@@ -287,7 +289,7 @@ Example:
 }
 ```
 
-### Negate
+## Negate
 Inputs:   
 
    `input:` A Density Function (in-line, or reference) *OR* a Constant Value   
@@ -305,7 +307,7 @@ Example:
 ```
 *Note that this can be done using the vanilla using a `"minecraft:mul"` with -1 as an input, but is less verbose.*
 
-### Subtract
+## Subtract
 Inputs:   
 
    `argument1:` A Density Function (in-line, or reference) *OR* a Constant Value   
@@ -326,7 +328,7 @@ Example:
 *Note that this can be done using the vanilla using a `"minecraft:mul"` with -1 as an input, and a `"minecraft:add"`, but is less verbose.*
 
 
-### Shift Function
+## Shift Function
 Inputs:   
 
    `input:` A Density Function (in-line, or reference) *OR* a Constant Value   
