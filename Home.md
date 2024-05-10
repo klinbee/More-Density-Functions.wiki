@@ -1,5 +1,4 @@
-# Introduction
-Welcome to the More Density Functions Wiki!
+# Introduction: Welcome to the More Density Functions Wiki!   
 This mod adds in several unique density functions that lets you accomplish more than the vanilla density functions allow you to do.
 
 The namespace used for all of these is `more_dfs`, and will be referenced repeatedly in the following examples.
