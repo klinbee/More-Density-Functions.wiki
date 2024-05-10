@@ -6,6 +6,8 @@ The namespace used for all of these is `more_dfs`, and will be referenced repeat
 ### ⚠️ NOTE!!! SOME INFO MAY BE INACCURATE OR NOT FULLY TRUE!   
 You can check the source code to verify everything. The names of the functions are defined in `MoreDensityFunctionsMain` and the function's logic is defined in their respective class files in the `density_function_types` package. Some info may change as well with development! Do not be afraid to point out bugs/issues to me, and suggest fixes. I am 10000% open to changes. Make a Pull Request or just make an Issue report. Either is fine with me. 😄 
 
+There also may be bad code (especially the division sections ehehe)
+
 
 # Functions
 
@@ -54,7 +56,7 @@ Inputs:
 
 Output:   
 
-   All values output are rounded to the nearest integer value.
+   All values output are rounded to the nearest integer value   
 
 Example:
 ```
@@ -69,7 +71,7 @@ Example:
 
 Output:   
 
-   The exact x-coordinate at that position in the world.
+   The exact x-coordinate at that position in the world   
 
 Example:
 ```
@@ -82,7 +84,7 @@ Example:
 
 Output:   
 
-   The exact y-coordinate at that position in the world.
+   The exact y-coordinate at that position in the world   
 
 Example:
 ```
@@ -96,7 +98,7 @@ Example:
 
 Output:   
 
-   The exact z-coordinate at that position in the world.
+   The exact z-coordinate at that position in the world   
 
 Example:
 ```
@@ -340,7 +342,7 @@ Inputs:
 
 Output:   
 
-   Output is the `input` density function, shifted `shift_x` blocks in the x-axis, shifted `shift_y` blocks in the y-axis, and shifted `shift_z` blocks in the z-axis  
+   Output is the output of the `input` density function at the new shifted position, which is the current position shifted `shift_x` blocks in the x-axis, shifted `shift_y` blocks in the y-axis, and shifted `shift_z` blocks in the z-axis  
 
 Example:
 ```
