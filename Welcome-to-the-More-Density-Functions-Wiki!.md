@@ -4,7 +4,8 @@ This mod adds in several unique density functions that lets you accomplish more 
 
 The namespace used for all of these is `more_dfs`, and will be referenced repeatedly in the following examples.
 
-### ⚠️ NOTE!!! SOME INFO MAY BE INACCURATE OR NOT FULLY TRUE! You can check the source code to verify everything. The names of the functions are defined in `MoreDensityFunctionsMain` and the function's logic is defined in their respective class files in the `density_function_types` package. Some info may change as well with development! Do not be afraid to point out bugs/issues to me, and suggest fixes. I am 10000% open to changes. Make a Pull Request or just make an Issue report. Either is fine with me. 😄 
+### ⚠️ NOTE!!! SOME INFO MAY BE INACCURATE OR NOT FULLY TRUE!   
+You can check the source code to verify everything. The names of the functions are defined in `MoreDensityFunctionsMain` and the function's logic is defined in their respective class files in the `density_function_types` package. Some info may change as well with development! Do not be afraid to point out bugs/issues to me, and suggest fixes. I am 10000% open to changes. Make a Pull Request or just make an Issue report. Either is fine with me. 😄 
 
 
 # Functions
