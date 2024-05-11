@@ -8,6 +8,8 @@ You can check the source code to verify everything. The names of the functions a
 
 There also may be bad code (especially the division sections ehehe)
 
+### Wiki Status: Not Up to Date!
+
 
 # Functions
 
