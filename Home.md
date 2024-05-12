@@ -8,7 +8,7 @@ You can check the source code to verify everything. The names of the functions a
 
 There also may be bad code (especially the division sections ehehe)
 
-### Wiki Status: Not Up to Date!
+### Wiki Status: Up to date, but I was tired while writing lol.
 
 
 # Functions
@@ -179,6 +179,24 @@ Example:
 ```
 
 
+## Signum
+Inputs:   
+
+   `input:` A Density Function (in-line, or reference) *OR* a Constant Value   
+
+Output:   
+
+   All values output are the input with the Signum function applied ( x<0 -> -1, x=0 -> 0, x>0 -> 1).
+
+Example:
+```
+{
+  "type": "more_dfs:signum",
+  "input": "minecraft:overworld/continents"
+}
+```
+
+
 ## Square Root
 Inputs:   
 
@@ -203,15 +221,11 @@ Inputs:
    `input:` A Density Function (in-line, or reference) *OR* a Constant Value   
    `max_output:` A Double between -Double.MAX_VALUE and Double.MAX_VALUE   
    `min_output:` A Double between -Double.MAX_VALUE and Double.MAX_VALUE     
-
+   `error_value:` A Double between -Double.MAX_VALUE and Double.MAX_VALUE   
+  
 Output:   
 
-   All values output are the input values are inversed (e.g. 2 -> 0.5), EXCEPT...   
-   The `max_output` field is output under two conditions:
-   1. The input is 0. (This will likely be changed in the future, being replaced with another field)
-   2. The output is greater than `max_output`   
-
-The `min_output` field is output when the output is less than the `min_output`
+Output is the inverse of the `input` field (E.g. 2 -> 0.5). If the output is greater than the `max_output`, `max_output` is output instead. If the output is less than the `min_output`, `min_output` is output. If the `divisor` input is zero, the `error_value` is output instead
 
 Example:
 ```
@@ -219,9 +233,36 @@ Example:
   "type": "more_dfs:reciprocal",
   "input": "minecraft:overworld/erosion",
   "max_output": 1,
-  "min_output": -10
+  "min_output": -10,
+  "error_value": 0
 }
 ```
+
+## Floor Division
+Inputs:   
+
+   `dividend:` A Density Function (in-line, or reference) *OR* a Constant Value   
+   `divisor:` A Density Function (in-line, or reference) *OR* a Constant Value   
+   `max_output:` A Double between -Double.MAX_VALUE and Double.MAX_VALUE   
+   `min_output:` A Double between -Double.MAX_VALUE and Double.MAX_VALUE     
+   `error_value:` A Double between -Double.MAX_VALUE and Double.MAX_VALUE     
+
+Output:   
+
+   Output is the `dividend` field divided by the `divisor` field. If the output is greater than the `max_output`, `max_output` is output instead. If the output is less than the `min_output`, `min_output` is output. If the `divisor` input is zero, the `error_value` is output instead
+
+Example:
+```
+{
+  "type": "more_dfs:div",
+  "dividend": "minecraft:overworld/erosion",
+  "divisor": "minecraft:overworld/continents"
+  "max_output": 1,
+  "min_output": -10,
+  "error_value": -10
+}
+```
+
 
 
 ## Floor Division
@@ -231,16 +272,11 @@ Inputs:
    `divisor:` A Density Function (in-line, or reference) *OR* a Constant Value   
    `max_output:` A Double between -Double.MAX_VALUE and Double.MAX_VALUE   
    `min_output:` A Double between -Double.MAX_VALUE and Double.MAX_VALUE     
+   `error_value:` A Double between -Double.MAX_VALUE and Double.MAX_VALUE     
 
 Output:   
 
-   Output is the `dividend` field divided by the `divisor` field, EXCEPT...   
-
-The `max_output` field is output under two conditions:
-   1. The input is 0. (This will likely be changed in the future, being replaced with another field)
-   2. The output is greater than `max_output`   
-
-The `min_output` field is output when the output is less than the `min_output`
+   Output is the `dividend` field divided by the `divisor` field with flooring applied. If the output is greater than the `max_output`, `max_output` is output instead. If the output is less than the `min_output`, `min_output` is output. If the `divisor` input is zero, the `error_value` is output instead
 
 Example:
 ```
@@ -249,7 +285,8 @@ Example:
   "dividend": "minecraft:overworld/erosion",
   "divisor": "minecraft:overworld/continents"
   "max_output": 1,
-  "min_output": -10
+  "min_output": -10,
+  "error_value": -10
 }
 ```
 
@@ -279,10 +316,11 @@ Inputs:
 
    `dividend:` A Density Function (in-line, or reference) *OR* a Constant Value   
    `divisor:` A Density Function (in-line, or reference) *OR* a Constant Value     
+   `error_value:` A Double between -Double.MAX_VALUE and Double.MAX_VALUE     
 
 Output:   
 
-   Output is the remainder of the `dividend` field divided by the `divisor` field
+   Output is the remainder of the `dividend` field divided by the `divisor` field. If the `divisor` field is zero, `error_value` is output instead
 
 Example:
 ```
@@ -291,7 +329,31 @@ Example:
   "dividend": {
     "type": "more_dfs:x"
   },
-  "divisor": 16
+  "divisor": 16,
+  "error_value": 0
+}
+```
+
+## Floor Modulo
+Inputs:   
+
+   `dividend:` A Density Function (in-line, or reference) *OR* a Constant Value   
+   `divisor:` A Density Function (in-line, or reference) *OR* a Constant Value     
+   `error_value:` A Double between -Double.MAX_VALUE and Double.MAX_VALUE     
+
+Output:   
+
+ Output is the floor’d remainder of the `dividend` field divided by the `divisor` field. If the `divisor` field is zero, `error_value` is output instead
+
+Example:
+```
+{
+  "type": "more_dfs:mod",
+  "dividend": {
+    "type": "more_dfs:x"
+  },
+  "divisor": 16,
+  "error_value": 0
 }
 ```
 
