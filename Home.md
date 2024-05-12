@@ -348,7 +348,7 @@ Output:
 Example:
 ```
 {
-  "type": "more_dfs:mod",
+  "type": "more_dfs:floor_mod",
   "dividend": {
     "type": "more_dfs:x"
   },
