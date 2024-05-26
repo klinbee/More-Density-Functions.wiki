@@ -219,9 +219,9 @@ Example:
 Inputs:   
 
    `input:` A Density Function (in-line, or reference) *OR* a Constant Value   
-   `max_output:` A Double between -Double.MAX_VALUE and Double.MAX_VALUE   
-   `min_output:` A Double between -Double.MAX_VALUE and Double.MAX_VALUE     
-   `error_output:` A Density Function (in-line, or reference) *OR* a Constant Value     
+   `max_output:` An OPTIONAL Double between -Double.MAX_VALUE and Double.MAX_VALUE   
+   `min_output:` An OPTIONAL Double between -Double.MAX_VALUE and Double.MAX_VALUE     
+   `error_output:` An OPTIONAL Density Function (in-line, or reference) *OR* a Constant Value  
   
 Output:   
 
@@ -234,7 +234,7 @@ Example:
   "input": "minecraft:overworld/erosion",
   "max_output": 1,
   "min_output": -10,
-  "error_output": 0
+  "error_output": -10
 }
 ```
 
@@ -243,13 +243,13 @@ Inputs:
 
    `dividend:` A Density Function (in-line, or reference) *OR* a Constant Value   
    `divisor:` A Density Function (in-line, or reference) *OR* a Constant Value   
-   `max_output:` A Double between -Double.MAX_VALUE and Double.MAX_VALUE   
-   `min_output:` A Double between -Double.MAX_VALUE and Double.MAX_VALUE     
-   `error_output:` A Density Function (in-line, or reference) *OR* a Constant Value        
+   `max_output:` An OPTIONAL Double
+   `min_output:` An OPTIONAL Double  
+   `error_output:` An OPTIONAL Density Function (in-line, or reference) *OR* a Constant Value        
 
 Output:   
 
-   Output is the `dividend` field divided by the `divisor` field. If the output is greater than the `max_output`, `max_output` is output instead. If the output is less than the `min_output`, `min_output` is output. If the `divisor` input is zero, the `error_value` is output instead
+   Output is the `dividend` field divided by the `divisor` field. If the output is greater than the `max_output`, `max_output` is output instead. If the output is less than the `min_output`, `min_output` is output. If the `divisor` input is zero, the `error_value` is output instead. Note that here, there is no `error_output` field, which means the default output function of a constant 0 is used
 
 Example:
 ```
@@ -259,7 +259,7 @@ Example:
   "divisor": "minecraft:overworld/continents"
   "max_output": 1,
   "min_output": -10,
-  "error_output": -10
+  "error_output": 0
 }
 ```
 
@@ -270,13 +270,13 @@ Inputs:
 
    `dividend:` A Density Function (in-line, or reference) *OR* a Constant Value   
    `divisor:` A Density Function (in-line, or reference) *OR* a Constant Value   
-   `max_output:` A Double between -Double.MAX_VALUE and Double.MAX_VALUE   
-   `min_output:` A Double between -Double.MAX_VALUE and Double.MAX_VALUE     
-   `error_output:` A Density Function (in-line, or reference) *OR* a Constant Value      
+   `max_output:` An OPTIONAL Double
+   `min_output:` An OPTIONAL Double   
+   `error_output:` An OPTIONAL Density Function (in-line, or reference) *OR* a Constant Value    
 
 Output:   
 
-   Output is the `dividend` field divided by the `divisor` field with flooring applied. If the output is greater than the `max_output`, `max_output` is output instead. If the output is less than the `min_output`, `min_output` is output. If the `divisor` input is zero, the `error_value` is output instead
+   Output is the `dividend` field divided by the `divisor` field with flooring applied. If the output is greater than the `max_output`, `max_output` is output instead. If the output is less than the `min_output`, `min_output` is output. If the `divisor` input is zero, the `error_value` is output instead.  Note that here, there is no `max_output` field, which means the default max of 1 is used
 
 Example:
 ```
@@ -284,7 +284,6 @@ Example:
   "type": "more_dfs:floor_div",
   "dividend": "minecraft:overworld/erosion",
   "divisor": "minecraft:overworld/continents"
-  "max_output": 1,
   "min_output": -10,
   "error_output": -10
 }
@@ -296,9 +295,9 @@ Inputs:
 
    `base:` A Density Function (in-line, or reference) *OR* a Constant Value   
    `exp:` A Density Function (in-line, or reference) *OR* a Constant Value     
-   `max_output:` A Double between -Double.MAX_VALUE and Double.MAX_VALUE   
-   `min_output:` A Double between -Double.MAX_VALUE and Double.MAX_VALUE     
-   `error_output:` A Density Function (in-line, or reference) *OR* a Constant Value   
+   `max_output:` An OPTIONAL Double
+   `min_output:` An OPTIONAL Double   
+   `error_output:` An OPTIONAL Density Function (in-line, or reference) *OR* a Constant Value  
 
 Output:   
 
@@ -321,8 +320,8 @@ Example:
 Inputs:   
 
    `dividend:` A Density Function (in-line, or reference) *OR* a Constant Value   
-   `divisor:` A Density Function (in-line, or reference) *OR* a Constant Value     
-   `error_output:` A Density Function (in-line, or reference) *OR* a Constant Value    
+   `divisor:` A Density Function (in-line, or reference) *OR* a Constant Value      
+   `error_output:` An OPTIONAL Density Function (in-line, or reference) *OR* a Constant Value  
 
 Output:   
 
@@ -345,7 +344,7 @@ Inputs:
 
    `dividend:` A Density Function (in-line, or reference) *OR* a Constant Value   
    `divisor:` A Density Function (in-line, or reference) *OR* a Constant Value     
-   `error_output:` A Double between -Double.MAX_VALUE and Double.MAX_VALUE     
+   `error_output:` An OPTIONAL Density Function (in-line, or reference) *OR* a Constant Value   
 
 Output:   
 
@@ -366,7 +365,7 @@ Example:
 ## Negate
 Inputs:   
 
-   `input:` A Density Function (in-line, or reference) *OR* a Constant Value   
+   `argument:` A Density Function (in-line, or reference) *OR* a Constant Value   
 
 Output:   
 
@@ -376,7 +375,7 @@ Example:
 ```
 {
   "type": "more_dfs:negate",
-  "input": "minecraft:overworld/erosion"
+  "argument": "minecraft:overworld/erosion"
 }
 ```
 *Note that this can be done using the vanilla using a `"minecraft:mul"` with -1 as an input, but is less verbose.*
