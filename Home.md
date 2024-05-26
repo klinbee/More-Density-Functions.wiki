@@ -18,7 +18,7 @@ Here are the functions, with their inputs (named and described) and their output
 ## Ceil
 Inputs:   
 
-   `input:` A Density Function (in-line, or reference) *OR* a Constant Value   
+   `argument:` A Density Function (in-line, or reference) *OR* a Constant Value   
 
 Output:   
 
@@ -28,7 +28,7 @@ Example:
 ```
 {
   "type": "more_dfs:ceil",
-  "input": "minecraft:overworld/erosion"
+  "argument": "minecraft:overworld/erosion"
 }
 ```
 
@@ -36,7 +36,7 @@ Example:
 ## Floor
 Inputs:   
 
-   `input:` A Density Function (in-line, or reference) *OR* a Constant Value   
+   `argument:` A Density Function (in-line, or reference) *OR* a Constant Value   
 
 Output:   
 
@@ -46,7 +46,7 @@ Example:
 ```
 {
   "type": "more_dfs:floor",
-  "input": "minecraft:overworld/erosion"
+  "argument": "minecraft:overworld/erosion"
 }
 ```
 
@@ -64,7 +64,7 @@ Example:
 ```
 {
   "type": "more_dfs:round",
-  "input": "minecraft:overworld/erosion"
+  "argument": "minecraft:overworld/erosion"
 }
 ```
 
@@ -174,7 +174,7 @@ Example:
 ```
 {
   "type": "more_dfs:sine",
-  "input": "minecraft:overworld/erosion"
+  "argument": "minecraft:overworld/erosion"
 }
 ```
 
@@ -182,7 +182,7 @@ Example:
 ## Signum
 Inputs:   
 
-   `input:` A Density Function (in-line, or reference) *OR* a Constant Value   
+   `argument:` A Density Function (in-line, or reference) *OR* a Constant Value   
 
 Output:   
 
@@ -192,7 +192,7 @@ Example:
 ```
 {
   "type": "more_dfs:signum",
-  "input": "minecraft:overworld/continents"
+  "argument": "minecraft:overworld/continents"
 }
 ```
 
@@ -200,7 +200,7 @@ Example:
 ## Square Root
 Inputs:   
 
-   `input:` A Density Function (in-line, or reference) *OR* a Constant Value   
+   `argument:` A Density Function (in-line, or reference) *OR* a Constant Value   
 
 Output:   
 
@@ -210,7 +210,7 @@ Example:
 ```
 {
   "type": "more_dfs:sqrt",
-  "input": "minecraft:overworld/erosion"
+  "argument": "minecraft:overworld/erosion"
 }
 ```
 
@@ -221,7 +221,7 @@ Inputs:
    `input:` A Density Function (in-line, or reference) *OR* a Constant Value   
    `max_output:` A Double between -Double.MAX_VALUE and Double.MAX_VALUE   
    `min_output:` A Double between -Double.MAX_VALUE and Double.MAX_VALUE     
-   `error_value:` A Double between -Double.MAX_VALUE and Double.MAX_VALUE   
+   `error_output:` A Density Function (in-line, or reference) *OR* a Constant Value     
   
 Output:   
 
@@ -234,7 +234,7 @@ Example:
   "input": "minecraft:overworld/erosion",
   "max_output": 1,
   "min_output": -10,
-  "error_value": 0
+  "error_output": 0
 }
 ```
 
@@ -245,7 +245,7 @@ Inputs:
    `divisor:` A Density Function (in-line, or reference) *OR* a Constant Value   
    `max_output:` A Double between -Double.MAX_VALUE and Double.MAX_VALUE   
    `min_output:` A Double between -Double.MAX_VALUE and Double.MAX_VALUE     
-   `error_value:` A Double between -Double.MAX_VALUE and Double.MAX_VALUE     
+   `error_output:` A Density Function (in-line, or reference) *OR* a Constant Value        
 
 Output:   
 
@@ -259,7 +259,7 @@ Example:
   "divisor": "minecraft:overworld/continents"
   "max_output": 1,
   "min_output": -10,
-  "error_value": -10
+  "error_output": -10
 }
 ```
 
@@ -272,7 +272,7 @@ Inputs:
    `divisor:` A Density Function (in-line, or reference) *OR* a Constant Value   
    `max_output:` A Double between -Double.MAX_VALUE and Double.MAX_VALUE   
    `min_output:` A Double between -Double.MAX_VALUE and Double.MAX_VALUE     
-   `error_value:` A Double between -Double.MAX_VALUE and Double.MAX_VALUE     
+   `error_output:` A Density Function (in-line, or reference) *OR* a Constant Value      
 
 Output:   
 
@@ -286,7 +286,7 @@ Example:
   "divisor": "minecraft:overworld/continents"
   "max_output": 1,
   "min_output": -10,
-  "error_value": -10
+  "error_output": -10
 }
 ```
 
@@ -296,6 +296,9 @@ Inputs:
 
    `base:` A Density Function (in-line, or reference) *OR* a Constant Value   
    `exp:` A Density Function (in-line, or reference) *OR* a Constant Value     
+   `max_output:` A Double between -Double.MAX_VALUE and Double.MAX_VALUE   
+   `min_output:` A Double between -Double.MAX_VALUE and Double.MAX_VALUE     
+   `error_output:` A Density Function (in-line, or reference) *OR* a Constant Value   
 
 Output:   
 
@@ -306,7 +309,10 @@ Example:
 {
   "type": "more_dfs:power",
   "base": "minecraft:overworld/erosion",
-  "exp": 0.5
+  "exp": 0.5,
+  "max_output": 1,
+  "min_output": -10,
+  "error_output": -10
 }
 ```
 
@@ -316,7 +322,7 @@ Inputs:
 
    `dividend:` A Density Function (in-line, or reference) *OR* a Constant Value   
    `divisor:` A Density Function (in-line, or reference) *OR* a Constant Value     
-   `error_value:` A Double between -Double.MAX_VALUE and Double.MAX_VALUE     
+   `error_output:` A Density Function (in-line, or reference) *OR* a Constant Value    
 
 Output:   
 
@@ -330,7 +336,7 @@ Example:
     "type": "more_dfs:x"
   },
   "divisor": 16,
-  "error_value": 0
+  "error_output": 0
 }
 ```
 
@@ -339,7 +345,7 @@ Inputs:
 
    `dividend:` A Density Function (in-line, or reference) *OR* a Constant Value   
    `divisor:` A Density Function (in-line, or reference) *OR* a Constant Value     
-   `error_value:` A Double between -Double.MAX_VALUE and Double.MAX_VALUE     
+   `error_output:` A Double between -Double.MAX_VALUE and Double.MAX_VALUE     
 
 Output:   
 
@@ -353,7 +359,7 @@ Example:
     "type": "more_dfs:x"
   },
   "divisor": 16,
-  "error_value": 0
+  "error_output": 0
 }
 ```
 
