@@ -8,7 +8,7 @@ You can check the source code to verify everything. The names of the functions a
 
 There also may be bad code (especially the division sections ehehe)
 
-### Wiki Status: Up to date, but I was tired while writing lol.
+### Wiki Status: OUT OF DATE 5/26/2024
 
 
 # Functions
