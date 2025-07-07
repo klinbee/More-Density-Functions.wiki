@@ -3,15 +3,12 @@ This mod adds in several unique density functions that lets you accomplish more 
 
 The namespace used for all of these is `more_dfs`, and will be referenced repeatedly in the following examples.
 
-### ⚠️ NOTE!!! SOME INFO MAY BE INACCURATE OR NOT FULLY TRUE!   
-You can check the source code to verify everything. The names of the functions are defined in `MoreDensityFunctionsMain` and the function's logic is defined in their respective class files in the `density_function_types` package. Some info may change as well with development! Do not be afraid to point out bugs/issues to me, and suggest fixes. I am 10000% open to changes. Make a Pull Request or just make an Issue report. Either is fine with me. 😄 
+### Notice:   
+This wiki is written to the best of my ability/understanding. You can check the source code to verify everything. The names of the density function types are defined in main-entry point for their respective versions (e.g. `MoreDensityFunctionsFabric`). The density function's logic is defined in their respective class files in the `densityfunctions` package in `common`. If you find any correctness issues in either the code or wiki, make an issue report please!
 
-There also may be bad code (especially the division sections ehehe)
+### Wiki Status: WIP (2.0.0)
 
-### Wiki Status: Up to date
-
-
-# Functions
+# Density Function Types
 
 Here are the functions, with their inputs (named and described) and their outputs explained, along with an actual example of a `density_function`.
 
