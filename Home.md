@@ -1,7 +1,7 @@
 # Introduction: Welcome to the More Density Functions Wiki!   
-This mod adds in several unique density functions that lets you accomplish more than the vanilla density functions allow you to do.
+This mod adds in several unique density function types that lets you accomplish more than the vanilla density function types allow you to do.
 
-The namespace used for all of these is `more_dfs`, and will be referenced repeatedly in the following examples.
+The namespace used for all of these is `moredfs`, and will be referenced repeatedly in the following examples.
 
 ### Notice:   
 This wiki is written to the best of my ability/understanding. You can check the source code to verify everything. The names of the density function types are defined in main-entry point for their respective versions (e.g. `MoreDensityFunctionsFabric`). The density function's logic is defined in their respective class files in the `densityfunctions` package in `common`. If you find any correctness issues in either the code or wiki, make an issue report please!
