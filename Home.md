@@ -16,23 +16,47 @@ This wiki is written to the best of my ability/understanding. You can check the 
 
 **Quick Navigation - Click any function name to jump to its documentation:**
 
-| A-D                                               | E-M                                       | N-S                                               | T-Z                                       |
-| ------------------------------------------------- | ----------------------------------------- | ------------------------------------------------- | ----------------------------------------- |
-| [Arc Cosine](#arc-cosine)                         | [Floor](#floor)                           | [Natural Log](#natural-log)                       | [Tangent](#tangent)                       |
-| [Arc Sine](#arc-sine)                             | [Floor Divide](#floor-divide)             | [Negate](#negate)                                 | [Value Noise](#value-noise)               |
-| [Arc Tangent](#arc-tangent)                       | [Floor Modulo](#floor-modulo)             | [Polar Coordinates](#polar-coordinates)           | [Vector Angle](#vector-angle)             |
-| [Ceil](#ceil)                                     | [Gradient Magnitude](#gradient-magnitude) | [Power](#power)                                   | [X-Coord](#x-coord)                       |
-| [Clamp](#clamp)                                   | [IEEE Remainder](#ieee-remainder)         | [Profiler](#profiler)                             | [X Clamped Gradient](#x-clamped-gradient) |
-| [Cosine](#cosine)                                 | [Log](#log)                               | [Reciprocal](#reciprocal)                         | [Y-Coord](#y-coord)                       |
-| [Directional Derivative](#directional-derivative) | [Log2](#log2)                             | [Remainder](#remainder)                           | [Z-Coord](#z-coord)                       |
-| [Divide](#divide)                                 | [Log2 Floor](#log2-floor)                 | [Round](#round)                                   | [Z Clamped Gradient](#z-clamped-gradient) |
-|                                                   | [Modulo](#modulo)                         | [Shift Density Function](#shift-density-function) |                                           |
-|                                                   |                                           | [Sigmoid](#sigmoid)                               |                                           |
-|                                                   |                                           | [Signum](#signum)                                 |                                           |
-|                                                   |                                           | [Sine](#sine)                                     |                                           |
-|                                                   |                                           | [Square Root](#square-root)                       |                                           |
-|                                                   |                                           | [Subtract](#subtract)                             |                                           |
+**Quick Navigation - Click any function name to jump to its documentation:**
 
+1. [Arc Cosine](#arc-cosine)
+2. [Arc Sine](#arc-sine)
+3. [Arc Tangent](#arc-tangent)
+4. [Ceil](#ceil)
+5. [Clamp](#clamp)
+6. [Cosine](#cosine)
+7. [Directional Derivative](#directional-derivative)
+8. [Divide](#divide)
+9. [Floor](#floor)
+10. [Floor Divide](#floor-divide)
+11. [Floor Modulo](#floor-modulo)
+12. [Gradient Magnitude](#gradient-magnitude)
+13. [IEEE Remainder](#ieee-remainder)
+14. [Log](#log)
+15. [Log2](#log2)
+16. [Log2 Floor](#log2-floor)
+17. [Modulo](#modulo)
+18. [Natural Log](#natural-log)
+19. [Negate](#negate)
+20. [Polar Coordinates](#polar-coordinates)
+21. [Power](#power)
+22. [Profiler](#profiler)
+23. [Reciprocal](#reciprocal)
+24. [Remainder](#remainder)
+25. [Round](#round)
+26. [Shift Density Function](#shift-density-function)
+27. [Sigmoid](#sigmoid)
+28. [Signum](#signum)
+29. [Sine](#sine)
+30. [Square Root](#square-root)
+31. [Subtract](#subtract)
+32. [Tangent](#tangent)
+33. [Value Noise](#value-noise)
+34. [Vector Angle](#vector-angle)
+35. [X-Coord](#x-coord)
+36. [X Clamped Gradient](#x-clamped-gradient)
+37. [Y-Coord](#y-coord)
+38. [Z-Coord](#z-coord)
+39. [Z Clamped Gradient](#z-clamped-gradient)
 ---
 
 # Density Function Types
@@ -586,17 +610,17 @@ All values output are rounded to the nearest integer value
 
 ---
 
-## Shift Density Function
+## Shift
 
 **Inputs:**
 
-- `input:` Density Function
+- `argument:` Density Function
 - `shift_x:` Density Function
 - `shift_y:` Density Function
 - `shift_z:` Density Function
 
 **Output:**  
-Output is the output of the `input` density function at the new shifted position, which is the current position shifted `shift_x` blocks in the x-axis, shifted `shift_y` blocks in the y-axis, and shifted `shift_z` blocks in the z-axis
+Output is the output of the `argument` density function at the new shifted position, which is the current position shifted `shift_x` blocks in the x-axis, shifted `shift_y` blocks in the y-axis, and shifted `shift_z` blocks in the z-axis
 
 **Example:**
 
@@ -639,7 +663,7 @@ All values output are the input with the sigmoid function applied, creating an S
 - `argument:` Density Function
 
 **Output:**  
-All values output are the input with the Signum function applied ( x<0 -> -1, x=0 -> 0, x>0 -> 1).
+All values output are the input with the Signum function applied (`x<0 -> -1, x=0 -> 0, x>0 -> 1`).
 
 **Example:**
 
