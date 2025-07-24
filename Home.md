@@ -8,7 +8,7 @@ The namespace used for all of these is `moredfs`, and will be referenced repeate
 
 This wiki is written to the best of my ability/understanding. You can check the source code to verify everything. The names of the density function types are defined in main-entry point for their respective versions (e.g. `MoreDensityFunctionsFabric`). The density function’s logic is defined in their respective class files in the `densityfunctions` package in `common`. If you find any correctness issues in either the code or wiki, make an issue report please!
 
-### Wiki Status: WIP (2.0.0)
+### Wiki Status: Up to Date! (2.0.0)
 
 ---
 
@@ -43,7 +43,7 @@ This wiki is written to the best of my ability/understanding. You can check the 
 23. [Reciprocal](#reciprocal)
 24. [Remainder](#remainder)
 25. [Round](#round)
-26. [Shift Density Function](#shift-density-function)
+26. [Shift](#shift)
 27. [Sigmoid](#sigmoid)
 28. [Signum](#signum)
 29. [Sine](#sine)
@@ -57,6 +57,7 @@ This wiki is written to the best of my ability/understanding. You can check the 
 37. [Y-Coord](#y-coord)
 38. [Z-Coord](#z-coord)
 39. [Z Clamped Gradient](#z-clamped-gradient)
+
 ---
 
 # Density Function Types
@@ -67,7 +68,7 @@ All `argument`s that accept a DensityFunction, accept in-line DensityFunctions, 
 
 ## Arc Cosine
 
-**Parameters:**
+**Inputs:**
 
 - `argument:` Density Function
 
@@ -87,7 +88,7 @@ All values output are the input with the arc cosine function applied to them (re
 
 ## Arc Sine
 
-**Parameters:**
+**Inputs:**
 
 - `argument:` Density Function
 
@@ -107,7 +108,7 @@ All values output are the input with the arc sine function applied to them (retu
 
 ## Arc Tangent
 
-**Parameters:**
+**Inputs:**
 
 - `argument:` Density Function
 
@@ -127,7 +128,7 @@ All values output are the input with the arc tangent function applied to them (r
 
 ## Ceil
 
-**Parameters:**
+**Inputs:**
 
 - `argument:` Density Function
 
@@ -147,7 +148,7 @@ All values output are rounded-up to the nearest integer value
 
 ## Clamp
 
-**Parameters:**
+**Inputs:**
 
 - `argument:` Density Function
 - `min:` Double
@@ -171,7 +172,7 @@ All values output are clamped between the min and max values
 
 ## Cosine
 
-**Parameters:**
+**Inputs:**
 
 - `argument:` Density Function
 
@@ -191,7 +192,7 @@ All values output are the input with the cosine function applied to them (in rad
 
 ## Directional Derivative
 
-**Parameters:**
+**Inputs:**
 
 - `argument:` Density Function
 
@@ -211,7 +212,7 @@ The directional derivative of the input function in the specified direction
 
 ## Divide
 
-**Parameters:**
+**Inputs:**
 
 - `numerator:` Density Function
 - `denominator:` Density Function
@@ -239,7 +240,7 @@ Output is the `numerator` field divided by the `denominator` field. If the outpu
 
 ## Floor
 
-**Parameters:**
+**Inputs:**
 
 - `argument:` Density Function
 
@@ -259,7 +260,7 @@ All values output are rounded-down to the nearest integer value
 
 ## Floor Divide
 
-**Parameters:**
+**Inputs:**
 
 - `numerator:` Density Function
 - `denominator:` Density Function
@@ -287,7 +288,7 @@ Output is the `numerator` field divided by the `denominator` field with flooring
 
 ## Floor Modulo
 
-**Parameters:**
+**Inputs:**
 
 - `numerator:` Density Function
 - `denominator:` Density Function
@@ -313,7 +314,7 @@ Output is the floor’d remainder of the `numerator` field divided by the `denom
 
 ## Gradient Magnitude
 
-**Parameters:**
+**Inputs:**
 
 - `argument_x:` Density Function
 - `argument_y:` Density Function
@@ -335,7 +336,7 @@ The magnitude of the gradient vector formed by the three input components
 
 ## IEEE Remainder
 
-**Parameters:**
+**Inputs:**
 
 - `numerator:` Density Function
 - `denominator:` Density Function
@@ -359,7 +360,7 @@ Output is the IEEE remainder of the `dividend` field divided by the `divisor` fi
 
 ## Log
 
-**Parameters:**
+**Inputs:**
 
 - `argument:` Density Function
 - `base:` Density Function
@@ -383,7 +384,7 @@ All values output are the logarithm of the argument in the specified base
 
 ## Log2
 
-**Parameters:**
+**Inputs:**
 
 - `argument:` Density Function
 - `error_argumenr:` Density Function
@@ -405,7 +406,7 @@ All values output are the base-2 logarithm of the input
 
 ## Log2 Floor
 
-**Parameters:**
+**Inputs:**
 
 - `argument:` Density Function
 - `error_argument:` Density Function
@@ -427,7 +428,7 @@ All values output are the floor of the base-2 logarithm of the input
 
 ## Natural Log
 
-**Parameters:**
+**Inputs:**
 
 - `argument:` Density Function
 - `error_argument:` Density Function
@@ -449,7 +450,7 @@ All values output are the natural logarithm of the input. If input is <= 0, erro
 
 ## Negate
 
-**Parameters:**
+**Inputs:**
 
 - `argument:` Density Function
 
@@ -471,7 +472,7 @@ _Note that this can be done using the vanilla using a `"minecraft:mul"` with `-1
 
 ## Polar Coordinates
 
-**Parameters:**
+**Inputs:**
 
 - `N/A`
 
@@ -568,7 +569,7 @@ Output is the inverse of the `argument` field (E.g. 2 -> 0.5). If the output is 
 
 ## Remainder
 
-**Parameters:**
+**Inputs:**
 
 - `numerator:` Density Function
 - `denominator:` Density Function
@@ -776,7 +777,7 @@ All values output are the input with the tangent function applied to them (in ra
   - `persistence:` Double
 
 **Output:**  
-Output is value noise generated at the current position according to the input parameters.
+Output is value noise generated at the current position according to the input Inputs.
 
 The `sampler` field is the primary source of randomness for the `value_noise`, it is the value sampled from at the given position in the grid cell defined by the `size` fields. There are many different types of `RandomSampler` that can be used for the source of RNG, and I will not go into detail here about them though...
 
@@ -784,7 +785,7 @@ The `size_c` fields (where c is x, y, or z) determine the scale noise cells of t
 
 The `interpolation` field determines the blending used between noise cells for the `value_noise`. `"none"` results in literally just using that noise value for the entire cell size. E.g. using `size_x = size_y = size_z = 16` will result in 16x16x16 cubes of noise throughout the world, with values determined by the `sampler`.
 
-The `salt` field is used to further increment the RNG seed for `value_noise`. The guarantee I am giving you with `salt` is that changing it even by `1` will result in a completely new RNG seed (with very little correlation) used for that `value_noise` instance, _even if all the other parameters are identical._ You will typically not need to use this except in one of the following scenarios: say you wanted to use a `value_noise` for a biome parameter, and then you liked that distribution and scale so much, that you wanted to use it for another biome parameter. If you leave the salt at the default, `0`, for both values, you would find out you have _identical noise_ for both parameters, which is _not ideal_. The way vanilla gets around this with their implementation of `noise` is by 1. requiring noises to be defined in their own, separate file, which means that every noise will 2. have a file name that is used for the hashing of the RNG seed. Effectively, their `salt` field, is the `noise.json` file name. _That_ is why we need `salt`.
+The `salt` field is used to further increment the RNG seed for `value_noise`. The guarantee I am giving you with `salt` is that changing it even by `1` will result in a completely new RNG seed (with very little correlation) used for that `value_noise` instance, _even if all the other Inputs are identical._ You will typically not need to use this except in one of the following scenarios: say you wanted to use a `value_noise` for a biome parameter, and then you liked that distribution and scale so much, that you wanted to use it for another biome parameter. If you leave the salt at the default, `0`, for both values, you would find out you have _identical noise_ for both Inputs, which is _not ideal_. The way vanilla gets around this with their implementation of `noise` is by 1. requiring noises to be defined in their own, separate file, which means that every noise will 2. have a file name that is used for the hashing of the RNG seed. Effectively, their `salt` field, is the `noise.json` file name. _That_ is why we need `salt`.
 
 The `extra_octaves` field is an incredibly useful shortcut to adding variation/complexity to the `value_noise`. If you unfamiliar with noise terms like `extra_octaves`, `lacunarity`, and `persistence`, don't worry, they are actually pretty simple! All they do is add additional _layers_ of the same noise on top of itself. I think it is easiest to show this with an example. Say we have the following `value_noise` implementation:
 
@@ -871,7 +872,7 @@ We can simply the example above by doing:
 }
 ```
 
-And if we just change `count` to `2`, we can add another layer at the parameters we mentioned (`size_x/y/z = 8` and `mul` by `0.25`). Changing `count` to `0` is allowed as an easy way to toggle off `extra_octaves` for dev testing, without having to delete the `extra_octaves` field constantly...
+And if we just change `count` to `2`, we can add another layer at the Inputs we mentioned (`size_x/y/z = 8` and `mul` by `0.25`). Changing `count` to `0` is allowed as an easy way to toggle off `extra_octaves` for dev testing, without having to delete the `extra_octaves` field constantly...
 
 **Example:**
 
