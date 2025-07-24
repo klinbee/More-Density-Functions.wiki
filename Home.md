@@ -170,7 +170,7 @@ Creates a gradient along the z-axis, identically to the `y_clamped_gradient` van
 - `N/A`
 
 **Output:**  
-Computes the angle of the current `(x, z)` block position relative to the origin `(0, 0)` through `atan2(x, z)`
+Computes the angle (in radians) of the current `(x, z)` block position relative to the origin `(0, 0)` through `atan2(x, z)`
 
 **Example:**
 
@@ -314,7 +314,7 @@ All values output are the input with the tangent function applied to them (in ra
 - `argument2:` Density Function
 
 **Output:**  
-Given the coordinate system, `argument1`, and `argument2`, the output is the angle between the position formed by `(argument1, argument2)` relative to the origin `(0, 0)` through `atan2(argument1, argument2)`
+Given the coordinate system, `argument1`, and `argument2`, the output is the angle (in radians) between the position formed by `(argument1, argument2)` relative to the origin `(0, 0)` through `atan2(argument1, argument2)`
 
 **Example:**
 
