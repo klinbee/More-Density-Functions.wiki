@@ -1,20 +1,18 @@
 # Welcome to the More Density Functions Wiki!
 
-This mod adds in several unique density function types that lets you accomplish more than the vanillDensity Function types allow you to do.
+This mod adds in several unique density function types that lets you accomplish more than the vanilla Density Function types allow you to do.
 
 The namespace used for all of these is `moredfs`, and will be referenced repeatedly in the following examples.
 
 ### Notice:
 
-This wiki is written to the best of my ability/understanding. You can check the source code to verify everything (on their respective branches). The names of the density function types are defined in main-entry point for their respective versions (e.g. `MoreDensityFunctionsFabric`). The density function’s logic is defined in their respective class files in the `densityfunctions` package in `common`. If you find any correctness issues in either the code or wiki, make an issue report please!
+This wiki is written to the best of my ability/understanding. You can check the source code to verify everything (on their respective branches). The names of the density function types are defined in main-entry point for their respective versions (e.g. `MoreDensityFunctionsFabric`). The density function's logic is defined in their respective class files in the `densityfunctions` package in `common`. If you find any correctness issues in either the code or wiki, make an issue report please!
 
 ### Wiki Status: Up to Date! (2.0.0)
 
 ---
 
 ## Table of Contents
-
-**Quick Navigation - Click any function name to jump to its documentation:**
 
 **Quick Navigation - Click any function name to jump to its documentation:**
 
@@ -62,11 +60,133 @@ This wiki is written to the best of my ability/understanding. You can check the 
 
 # Density Function Types
 
-Here are the functions in alphabetical order, with their inputs (named and described) and their outputs explained, along with actual examples of `density_function` usage.
+## Coordinate Functions
 
-All `argument`s that accept a DensityFunction, accept in-line DensityFunctions, references to DensityFunctions, _or_ a Constant Value.
+Functions that directly output coordinate values or create gradients along coordinate axes.
 
-## Arc Cosine
+### X-Coord
+
+**Output:**  
+The exact x-coordinate at that position in the world
+
+**Example:**
+
+```json
+{
+  "type": "moredfs:x"
+}
+```
+
+---
+
+### Y-Coord
+
+**Output:**  
+The exact y-coordinate at that position in the world
+
+**Example:**
+
+```json
+{
+  "type": "moredfs:y"
+}
+```
+
+_Note that this can be done using the vanilla `"minecraft:y"` density function, but this is just a `y_clamped_gradient`. I would assume this is faster._
+
+---
+
+### Z-Coord
+
+**Output:**  
+The exact z-coordinate at that position in the world
+
+**Example:**
+
+```json
+{
+  "type": "moredfs:z"
+}
+```
+
+---
+
+### X Clamped Gradient
+
+**Inputs:**
+
+- `from_x:` Integer in the range [`-30,000,000`, `30,000,000`]
+- `to_x:` Integer in the range [`-30,000,000`, `30,000,000`]
+- `from_value:` Double in the range [`-10,000,000`, `10,000,000`]
+- `to_value:` Double in the range [`-10,000,000`, `10,000,000`]
+
+**Output:**  
+Creates a gradient along the x-axis, identically to the `y_clamped_gradient` vanilla Density Function
+
+**Example:**
+
+```json
+{
+  "type": "moredfs:x_clamped_gradient",
+  "from_x": -1024,
+  "to_x": 1024,
+  "from_value": -1,
+  "to_value": 1
+}
+```
+
+---
+
+### Z Clamped Gradient
+
+**Inputs:**
+
+- `from_z:` Integer in the range [`-30,000,000`, `30,000,000`]
+- `to_z:` Integer in the range [`-30,000,000`, `30,000,000`]
+- `from_value:` Double in the range [`-10,000,000`, `10,000,000`]
+- `to_value:` Double in the range [`-10,000,000`, `10,000,000`]
+
+**Output:**  
+Creates a gradient along the z-axis, identically to the `y_clamped_gradient` vanilla Density Function
+
+**Example:**
+
+```json
+{
+  "type": "moredfs:z_clamped_gradient",
+  "from_z": -1024,
+  "to_z": 1024,
+  "from_value": -1,
+  "to_value": 1
+}
+```
+
+---
+
+### Polar Coordinates
+
+**Inputs:**
+
+- `N/A`
+
+**Output:**  
+(I forgot what this does, atan2 for block x / z).
+
+**Example:**
+
+```json
+{
+  "type": "moredfs:polar_coords"
+}
+```
+
+---
+
+## Trigonometric Functions
+
+Functions that perform trigonometric operations (sine, cosine, tangent) and their inverse operations.
+
+### Arc Cosine
 
 **Inputs:**
 
@@ -86,7 +206,7 @@ All values output are the input with the arc cosine function applied to them (re
 
 ---
 
-## Arc Sine
+### Arc Sine
 
 **Inputs:**
 
@@ -106,7 +226,7 @@ All values output are the input with the arc sine function applied to them (retu
 
 ---
 
-## Arc Tangent
+### Arc Tangent
 
 **Inputs:**
 
@@ -126,51 +246,7 @@ All values output are the input with the arc tangent function applied to them (r
 
 ---
 
-## Ceil
-
-**Inputs:**
-
-- `argument:` Density Function
-
-**Output:**  
-All values output are rounded-up to the nearest integer value
-
-**Example:**
-
-```json
-{
-  "type": "moredfs:ceil",
-  "argument": "minecraft:overworld/erosion"
-}
-```
-
----
-
-## Clamp
-
-**Inputs:**
-
-- `argument:` Density Function
-- `min:` Double
-- `max:` Double
-
-**Output:**  
-All values output are clamped between the min and max values
-
-**Example:**
-
-```json
-{
-  "type": "moredfs:clamp",
-  "argument": "minecraft:overworld/erosion",
-  "min": -1.0,
-  "max": 1.0
-}
-```
-
----
-
-## Cosine
+### Cosine
 
 **Inputs:**
 
@@ -190,27 +266,73 @@ All values output are the input with the cosine function applied to them (in rad
 
 ---
 
-## Directional Derivative
+### Sine
 
 **Inputs:**
 
 - `argument:` Density Function
 
 **Output:**  
-The directional derivative of the input function in the specified direction
+All values output are the input with the sine function applied to them (in radians)
 
 **Example:**
 
 ```json
 {
-  "type": "moredfs:derivative",
+  "type": "moredfs:sin",
   "argument": "minecraft:overworld/erosion"
 }
 ```
 
 ---
 
-## Divide
+### Tangent
+
+**Inputs:**
+
+- `argument:` Density Function
+
+**Output:**  
+All values output are the input with the tangent function applied to them (in radians)
+
+**Example:**
+
+```json
+{
+  "type": "moredfs:tan",
+  "argument": "minecraft:overworld/erosion"
+}
+```
+
+---
+
+### Vector Angle
+
+**Inputs:**
+
+- `argument1:` Density Function
+- `argument2:` Density Function
+
+**Output:**  
+Output is atan2(arg1,arg2)
+
+**Example:**
+
+```json
+{
+  "type": "moredfs:vector_angle",
+  "argument1": 0.707,
+  "argument2": "minecraft:overworld/erosion"
+}
+```
+
+---
+
+## Arithmetic Operations
+
+Functions that perform basic mathematical operations like addition, subtraction, multiplication, and division.
+
+### Divide
 
 **Inputs:**
 
@@ -238,27 +360,7 @@ Output is the `numerator` field divided by the `denominator` field. If the outpu
 
 ---
 
-## Floor
-
-**Inputs:**
-
-- `argument:` Density Function
-
-**Output:**  
-All values output are rounded-down to the nearest integer value
-
-**Example:**
-
-```json
-{
-  "type": "moredfs:floor",
-  "argument": "minecraft:overworld/erosion"
-}
-```
-
----
-
-## Floor Divide
+### Floor Divide
 
 **Inputs:**
 
@@ -286,7 +388,7 @@ Output is the `numerator` field divided by the `denominator` field with flooring
 
 ---
 
-## Floor Modulo
+### Floor Modulo
 
 **Inputs:**
 
@@ -295,7 +397,7 @@ Output is the `numerator` field divided by the `denominator` field with flooring
 - `error_argument:` Density Function
 
 **Output:**  
-Output is the floor’d remainder of the `numerator` field divided by the `denominator` field. If the `divisor` field is zero, `error_argument` is output instead
+Output is the floor'd remainder of the `numerator` field divided by the `denominator` field. If the `divisor` field is zero, `error_argument` is output instead
 
 **Example:**
 
@@ -312,29 +414,7 @@ Output is the floor’d remainder of the `numerator` field divided by the `denom
 
 ---
 
-## Gradient Magnitude
-
-**Inputs:**
-
-- `argument_x:` Density Function
-- `argument_y:` Density Function
-- `argument_z:` Density Function
-
-**Output:**  
-The magnitude of the gradient vector formed by the three input components
-
-**Example:**
-
-```json
-{
-  "type": "moredfs:gradient_magnitude",
-  "argument": "minecraft:overworld/erosion"
-}
-```
-
----
-
-## IEEE Remainder
+### IEEE Remainder
 
 **Inputs:**
 
@@ -358,97 +438,31 @@ Output is the IEEE remainder of the `dividend` field divided by the `divisor` fi
 
 ---
 
-## Log
+### Modulo
 
 **Inputs:**
 
-- `argument:` Density Function
-- `base:` Density Function
+- `numerator:` Density Function
+- `denominator:` Density Function
 - `error_argument:` Density Function
 
 **Output:**  
-All values output are the logarithm of the argument in the specified base
+Output is the remainder of the `numerator` field divided by the `denominator` field
 
 **Example:**
 
 ```json
 {
-  "type": "moredfs:log",
-  "argument": "minecraft:overworld/erosion",
-  "base": 10.0,
+  "type": "moredfs:rem",
+  "numerator": "minecraft:overworld/erosion",
+  "denom": 3.14159,
   "error_argument": 0.0
 }
 ```
 
 ---
 
-## Log2
-
-**Inputs:**
-
-- `argument:` Density Function
-- `error_argumenr:` Density Function
-
-**Output:**  
-All values output are the base-2 logarithm of the input
-
-**Example:**
-
-```json
-{
-  "type": "moredfs:log2",
-  "argument": "minecraft:overworld/erosion",
-  "error_argument": 0.0
-}
-```
-
----
-
-## Log2 Floor
-
-**Inputs:**
-
-- `argument:` Density Function
-- `error_argument:` Density Function
-
-**Output:**  
-All values output are the floor of the base-2 logarithm of the input
-
-**Example:**
-
-```json
-{
-  "type": "moredfs:log2_floor",
-  "argument": "minecraft:overworld/erosion",
-  "error_argument": 0.0
-}
-```
-
----
-
-## Natural Log
-
-**Inputs:**
-
-- `argument:` Density Function
-- `error_argument:` Density Function
-
-**Output:**  
-All values output are the natural logarithm of the input. If input is <= 0, error_output is returned
-
-**Example:**
-
-```json
-{
-  "type": "moredfs:ln",
-  "argument": "minecraft:overworld/erosion",
-  "error_argument": 0.0
-}
-```
-
----
-
-## Negate
+### Negate
 
 **Inputs:**
 
@@ -470,26 +484,7 @@ _Note that this can be done using the vanilla using a `"minecraft:mul"` with `-1
 
 ---
 
-## Polar Coordinates
-
-**Inputs:**
-
-- `N/A`
-
-**Output:**  
-(I forgot what this does, atan2 for block x / z).
-
-**Example:**
-
-```json
-{
-  "type": "moredfs:polar_coords"
-}
-```
-
----
-
-## Power
+### Power
 
 **Inputs:**
 
@@ -517,31 +512,7 @@ Output is the `base` field raised to the power of the `exponent` field
 
 ---
 
-## Profiler
-
-**Inputs:**
-
-- `argument:` Density Function
-- `warm_up:` Integer `>=0`
-- `iterations:` Integer `>=0`
-
-**Output:**  
-Whenever this density function is first encountered, a message is printed to the console, signifying the start of the profile of `argument`. Then, it enters two loops: the warm-up and profiling loop. The warm-up loop evaluates `argument` `warm_up` times. This is meant to be used to activate the JIT compiler for `argument`. After that, `System.gc()` is called in an _attempt_ to keep performance stable for the upcoming profiling loop. Then the profiling loop evaluates `argument` `iterations` times. After this, the results of the profile are printed to the console: the average operation time of `argument` during the warm-up loop and the profiling loop, and the total time of the profile.
-
-**Example:**
-
-```json
-{
-  "type": "moredfs:profiler",
-  "argument": "minecraft:overworld/erosion",
-  "warm_up": 50000,
-  "iterations": 10000000
-}
-```
-
----
-
-## Reciprocal
+### Reciprocal
 
 **Inputs:**
 
@@ -567,7 +538,7 @@ Output is the inverse of the `argument` field (E.g. 2 -> 0.5). If the output is 
 
 ---
 
-## Remainder
+### Remainder
 
 **Inputs:**
 
@@ -591,7 +562,213 @@ Output is the remainder of the `numerator` field divided by the `denominator` fi
 
 ---
 
-## Round
+### Square Root
+
+**Inputs:**
+
+- `argument:` Density Function
+
+**Output:**  
+All values output are the input with the Square Root function applied to them
+
+**Example:**
+
+```json
+{
+  "type": "moredfs:sqrt",
+  "argument": "minecraft:overworld/erosion"
+}
+```
+
+---
+
+### Subtract
+
+**Inputs:**
+
+- `argument1:` Density Function
+- `argument2:` Density Function
+
+**Output:**  
+Output is equal to `argument1` - `argument2`
+
+**Example:**
+
+```json
+{
+  "type": "moredfs:subtract",
+  "argument1": "minecraft:overworld/erosion",
+  "argument2": 0.25
+}
+```
+
+_Note that this can be done using the vanilla using a `"minecraft:mul"` with -1 as an input, and a `"minecraft:add"`, but is less verbose._
+
+---
+
+## Logarithmic Functions
+
+Functions that perform logarithmic operations with various bases.
+
+### Log
+
+**Inputs:**
+
+- `argument:` Density Function
+- `base:` Density Function
+- `error_argument:` Density Function
+
+**Output:**  
+All values output are the logarithm of the argument in the specified base
+
+**Example:**
+
+```json
+{
+  "type": "moredfs:log",
+  "argument": "minecraft:overworld/erosion",
+  "base": 10.0,
+  "error_argument": 0.0
+}
+```
+
+---
+
+### Log2
+
+**Inputs:**
+
+- `argument:` Density Function
+- `error_argumenr:` Density Function
+
+**Output:**  
+All values output are the base-2 logarithm of the input
+
+**Example:**
+
+```json
+{
+  "type": "moredfs:log2",
+  "argument": "minecraft:overworld/erosion",
+  "error_argument": 0.0
+}
+```
+
+---
+
+### Log2 Floor
+
+**Inputs:**
+
+- `argument:` Density Function
+- `error_argument:` Density Function
+
+**Output:**  
+All values output are the floor of the base-2 logarithm of the input
+
+**Example:**
+
+```json
+{
+  "type": "moredfs:log2_floor",
+  "argument": "minecraft:overworld/erosion",
+  "error_argument": 0.0
+}
+```
+
+---
+
+### Natural Log
+
+**Inputs:**
+
+- `argument:` Density Function
+- `error_argument:` Density Function
+
+**Output:**  
+All values output are the natural logarithm of the input. If input is <= 0, error_output is returned
+
+**Example:**
+
+```json
+{
+  "type": "moredfs:ln",
+  "argument": "minecraft:overworld/erosion",
+  "error_argument": 0.0
+}
+```
+
+---
+
+## Rounding and Clamping Functions
+
+Functions that modify values by rounding, clamping, or applying step functions.
+
+### Ceil
+
+**Inputs:**
+
+- `argument:` Density Function
+
+**Output:**  
+All values output are rounded-up to the nearest integer value
+
+**Example:**
+
+```json
+{
+  "type": "moredfs:ceil",
+  "argument": "minecraft:overworld/erosion"
+}
+```
+
+---
+
+### Clamp
+
+**Inputs:**
+
+- `argument:` Density Function
+- `min:` Double
+- `max:` Double
+
+**Output:**  
+All values output are clamped between the min and max values
+
+**Example:**
+
+```json
+{
+  "type": "moredfs:clamp",
+  "argument": "minecraft:overworld/erosion",
+  "min": -1.0,
+  "max": 1.0
+}
+```
+
+---
+
+### Floor
+
+**Inputs:**
+
+- `argument:` Density Function
+
+**Output:**  
+All values output are rounded-down to the nearest integer value
+
+**Example:**
+
+```json
+{
+  "type": "moredfs:floor",
+  "argument": "minecraft:overworld/erosion"
+}
+```
+
+---
+
+### Round
 
 **Inputs:**
 
@@ -611,7 +788,97 @@ All values output are rounded to the nearest integer value
 
 ---
 
-## Shift
+### Sigmoid
+
+**Inputs:**
+
+- `argument:` Density Function
+
+**Output:**  
+All values output are the input with the sigmoid function applied, creating an S-shaped curve
+
+**Example:**
+
+```json
+{
+  "type": "moredfs:sigmoid",
+  "argument": "minecraft:overworld/erosion"
+}
+```
+
+---
+
+### Signum
+
+**Inputs:**
+
+- `argument:` Density Function
+
+**Output:**  
+All values output are the input with the Signum function applied (`x<0 -> -1, x=0 -> 0, x>0 -> 1`).
+
+**Example:**
+
+```json
+{
+  "type": "moredfs:signum",
+  "argument": "minecraft:overworld/continents"
+}
+```
+
+---
+
+## Calculus and Derivative Functions
+
+Functions that perform calculus operations like derivatives and gradient calculations.
+
+### Directional Derivative
+
+**Inputs:**
+
+- `argument:` Density Function
+
+**Output:**  
+The directional derivative of the input function in the specified direction
+
+**Example:**
+
+```json
+{
+  "type": "moredfs:derivative",
+  "argument": "minecraft:overworld/erosion"
+}
+```
+
+---
+
+### Gradient Magnitude
+
+**Inputs:**
+
+- `argument_x:` Density Function
+- `argument_y:` Density Function
+- `argument_z:` Density Function
+
+**Output:**  
+The magnitude of the gradient vector formed by the three input components
+
+**Example:**
+
+```json
+{
+  "type": "moredfs:gradient_magnitude",
+  "argument": "minecraft:overworld/erosion"
+}
+```
+
+---
+
+## Spatial Transformation Functions
+
+Functions that modify the spatial evaluation of other density functions.
+
+### Shift
 
 **Inputs:**
 
@@ -637,131 +904,11 @@ Output is the output of the `argument` density function at the new shifted posit
 
 ---
 
-## Sigmoid
+## Noise Generation Functions
 
-**Inputs:**
+Functions that generate various types of noise for procedural generation.
 
-- `argument:` Density Function
-
-**Output:**  
-All values output are the input with the sigmoid function applied, creating an S-shaped curve
-
-**Example:**
-
-```json
-{
-  "type": "moredfs:sigmoid",
-  "argument": "minecraft:overworld/erosion"
-}
-```
-
----
-
-## Signum
-
-**Inputs:**
-
-- `argument:` Density Function
-
-**Output:**  
-All values output are the input with the Signum function applied (`x<0 -> -1, x=0 -> 0, x>0 -> 1`).
-
-**Example:**
-
-```json
-{
-  "type": "moredfs:signum",
-  "argument": "minecraft:overworld/continents"
-}
-```
-
----
-
-## Sine
-
-**Inputs:**
-
-- `argument:` Density Function
-
-**Output:**  
-All values output are the input with the sine function applied to them (in radians)
-
-**Example:**
-
-```json
-{
-  "type": "moredfs:sin",
-  "argument": "minecraft:overworld/erosion"
-}
-```
-
----
-
-## Square Root
-
-**Inputs:**
-
-- `argument:` Density Function
-
-**Output:**  
-All values output are the input with the Square Root function applied to them
-
-**Example:**
-
-```json
-{
-  "type": "moredfs:sqrt",
-  "argument": "minecraft:overworld/erosion"
-}
-```
-
----
-
-## Subtract
-
-**Inputs:**
-
-- `argument1:` Density Function
-- `argument2:` Density Function
-
-**Output:**  
-Output is equal to `argument1` - `argument2`
-
-**Example:**
-
-```json
-{
-  "type": "moredfs:subtract",
-  "argument1": "minecraft:overworld/erosion",
-  "argument2": 0.25
-}
-```
-
-_Note that this can be done using the vanilla using a `"minecraft:mul"` with -1 as an input, and a `"minecraft:add"`, but is less verbose._
-
----
-
-## Tangent
-
-**Inputs:**
-
-- `argument:` Density Function
-
-**Output:**  
-All values output are the input with the tangent function applied to them (in radians)
-
-**Example:**
-
-```json
-{
-  "type": "moredfs:tan",
-  "argument": "minecraft:overworld/erosion"
-}
-```
-
----
-
-## Value Noise
+### Value Noise
 
 **Inputs:**
 
@@ -779,19 +926,39 @@ All values output are the input with the tangent function applied to them (in ra
 **Output:**  
 Output is value noise generated at the current position according to the input parameters.
 
+<details>
+<summary><code>sampler</code></summary>
+
 The `sampler` field is the primary source of randomness for the `value_noise`, it is the value sampled from at the given position in the grid cell defined by the `size` fields. There are many different types of `RandomSampler` that can be used for the source of RNG, and I will not go into detail here about them though...
 
-The `size_c` fields (where c is x, y, or z) determine the scale noise cells of the `value_noise`, in blocks. For example, using `size_x = size_y = size_z = 16` will result in noise where the values are rolled at every 16 blocks on a grid. Using `size_c = 0` results in that coordinate not being used for the noise calculation (more precisely, sampling only at `0` for that coordinate).
+</details>
+
+<details>
+<summary><code>size_x</code>, <code>size_y</code>, <code>size_z</code></summary>
+
+The `size_x`, `size_y`, `size_z` fields determine the scale noise cells of the `value_noise`, in blocks. For example, using `size_x = size_y = size_z = 16` will result in noise where the values are rolled at every 16 blocks on a grid. Using `size_c = 0` results in that coordinate not being used for the noise calculation (more precisely, sampling only at `0` for that coordinate).
+
+</details>
+
+<details>
+<summary><code>interpolation</code></summary>
 
 The `interpolation` field determines the blending used between noise cells for the `value_noise`. `"none"` results in literally just using that noise value for the entire cell size. E.g. using `size_x = size_y = size_z = 16` will result in 16x16x16 cubes of noise throughout the world, with values determined by the `sampler`.
 
+</details>
+
+<details>
+<summary><code>salt</code></summary>
+
 The `salt` field is used to further increment the RNG seed for `value_noise`. The guarantee I am giving you with `salt` is that changing it even by `1` will result in a completely new RNG seed (with very little correlation) used for that `value_noise` instance, _even if all the other Inputs are identical._ You will typically not need to use this except in one of the following scenarios: say you wanted to use a `value_noise` for a biome parameter, and then you liked that distribution and scale so much, that you wanted to use it for another biome parameter. If you leave the salt at the default, `0`, for both values, you would find out you have _identical noise_ for both Inputs, which is _not ideal_. The way vanilla gets around this with their implementation of `noise` is by 1. requiring noises to be defined in their own, separate file, which means that every noise will 2. have a file name that is used for the hashing of the RNG seed. Effectively, their `salt` field, is the `noise.json` file name. _That_ is why we need `salt`.
 
-The `extra_octaves` field is an incredibly useful shortcut to adding variation/complexity to the `value_noise`. If you unfamiliar with noise terms like `extra_octaves`, `lacunarity`, and `persistence`, don't worry, they are actually pretty simple! All they do is add additional _layers_ of the same noise on top of itself.
+</details>
 
-<summary>I think it is easiest to show this with an example.</summary>
+<details>
+<summary><code>extra_octaves</code></summary>
 
-[
+The `extra_octaves` field is an incredibly useful shortcut to adding variation/complexity to the `value_noise`. If you unfamiliar with noise terms like `extra_octaves`, `lacunarity`, and `persistence`, don't worry, they are actually pretty simple! All they do is add additional _layers_ of the same noise on top of itself. I think it is easiest to show this with an example.
+
 Say we have the following `value_noise` implementation:
 
 ```json
@@ -878,7 +1045,8 @@ We can simply the example above by doing:
 ```
 
 And if we just change `count` to `2`, we can add another layer at the Inputs we mentioned (`size_x/y/z = 8` and `mul` by `0.25`). Changing `count` to `0` is allowed as an easy way to toggle off `extra_octaves` for dev testing, without having to delete the `extra_octaves` field constantly...
-]
+
+</details>
 
 **Example:**
 
@@ -904,122 +1072,29 @@ And if we just change `count` to `2`, we can add another layer at the Inputs we 
 
 ---
 
-## Vector Angle
+## Utility Functions
+
+Functions that provide utility features like profiling and performance analysis.
+
+### Profiler
 
 **Inputs:**
 
-- `argument1:` Density Function
-- `argument2:` Density Function
+- `argument:` Density Function
+- `warm_up:` Integer `>=0`
+- `iterations:` Integer `>=0`
 
 **Output:**  
-Output is atan2(arg1,arg2)
+Whenever this density function is first encountered, a message is printed to the console, signifying the start of the profile of `argument`. Then, it enters two loops: the warm-up and profiling loop. The warm-up loop evaluates `argument` `warm_up` times. This is meant to be used to activate the JIT compiler for `argument`. After that, `System.gc()` is called in an _attempt_ to keep performance stable for the upcoming profiling loop. Then the profiling loop evaluates `argument` `iterations` times. After this, the results of the profile are printed to the console: the average operation time of `argument` during the warm-up loop and the profiling loop, and the total time of the profile.
 
 **Example:**
 
 ```json
 {
-  "type": "moredfs:vector_angle",
-  "argument1": 0.707,
-  "argument2": "minecraft:overworld/erosion"
-}
-```
-
----
-
-## X-Coord
-
-**Output:**  
-The exact x-coordinate at that position in the world
-
-**Example:**
-
-```json
-{
-  "type": "moredfs:x"
-}
-```
-
----
-
-## X Clamped Gradient
-
-**Inputs:**
-
-- `from_x:` Integer in the range [`-30,000,000`, `30,000,000`]
-- `to_x:` Integer in the range [`-30,000,000`, `30,000,000`]
-- `from_value:` Double in the range [`-10,000,000`, `10,000,000`]
-- `to_value:` Double in the range [`-10,000,000`, `10,000,000`]
-
-**Output:**  
-Creates a gradient along the x-axis, identically to the `y_clamped_gradient` vanillDensity Function
-
-**Example:**
-
-```json
-{
-  "type": "moredfs:x_clamped_gradient",
-  "from_x": -1024,
-  "to_x": 1024,
-  "from_value": -1,
-  "to_value": 1
-}
-```
-
----
-
-## Y-Coord
-
-**Output:**  
-The exact y-coordinate at that position in the world
-
-**Example:**
-
-```json
-{
-  "type": "moredfs:y"
-}
-```
-
-_Note that this can be done using the vanilla `"minecraft:y"` density function, but this is just a `y_clamped_gradient`. I would assume this is faster._
-
----
-
-## Z-Coord
-
-**Output:**  
-The exact z-coordinate at that position in the world
-
-**Example:**
-
-```json
-{
-  "type": "moredfs:z"
-}
-```
-
----
-
-## Z Clamped Gradient
-
-**Inputs:**
-
-- `from_z:` Integer in the range `[-30,000,000, 30,000,000]`
-- `to_z:` Integer in the range `[-30,000,000, 30,000,000]`
-- `from_value:` Double in the range `[-10,000,000, 10,000,000]`
-- `to_value:` Double in the range `[-10,000,000, 10,000,000]`
-
-**Output:**  
-Creates a gradient along the z-axis, identically to the `y_clamped_gradient` vanillDensity Function
-
-**Example:**
-
-```json
-{
-  "type": "moredfs:z_clamped_gradient",
-  "from_z": -1024,
-  "to_z": 1024,
-  "from_value": -1,
-  "to_value": 1
+  "type": "moredfs:profiler",
+  "argument": "minecraft:overworld/erosion",
+  "warm_up": 50000,
+  "iterations": 10000000
 }
 ```
 
