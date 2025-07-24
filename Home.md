@@ -1044,7 +1044,7 @@ For us though, if we want to do this without `extra_octaves`, we'd have to do th
 
 But we can add even more variance by doing this again, with another identical noise, at a smaller scale, and multiplied by an even smaller value (e.g. `size_x/y/z = 8` and `mul` by `0.25`).
 
-Adding and making _all_ of these noises though is tedious, and we clearly have a pattern going on here! We decided to scale down our size by `0.25` and our influence by `0.5` each time. _That's where `extra_octaves` comes in!_
+Adding and making _all_ of these noises though is tedious, and we clearly have a pattern going on here! We decided to scale down our size by `4` and our influence by `0.5` each time. _That's where `extra_octaves` comes in!_
 
 We can simply the example above by doing:
 
@@ -1062,7 +1062,7 @@ We can simply the example above by doing:
   "interpolation": "smoothstep",
   "extra_octaves": {
     "count": 1,
-    "lacunarity": 0.25,
+    "lacunarity": 4,
     "persistence": 0.5
   }
 }
@@ -1088,8 +1088,8 @@ And if we just change `count` to `2`, we can add another layer at the Inputs we 
   "interpolation": "lerp",
   "extra_octaves": {
     "count": 3,
-    "lacunarity": 0.5,
-    "persistence": 1.5
+    "lacunarity": 2,
+    "persistence": 0.66
   }
 }
 ```
