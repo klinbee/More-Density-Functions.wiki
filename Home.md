@@ -13,8 +13,9 @@ This wiki is written to the best of my ability/understanding. You can check the 
 ---
 
 ## Table of Contents
+**Click any name to jump to its documentation!**
 
-**Quick Navigation - Click any function name to jump to its documentation:**
+**[Density Functions:](#density-function-types)**
 
 1. [Arc Cosine](#arc-cosine)
 2. [Arc Sine](#arc-sine)
@@ -56,6 +57,17 @@ This wiki is written to the best of my ability/understanding. You can check the 
 38. [Z-Coord](#z-coord)
 39. [Z Clamped Gradient](#z-clamped-gradient)
 
+**[Random Samplers:](#random-sampler-types)**
+
+1. [Beta](#beta)
+2. [Binomial](#binomial)
+3. [Exponential](#exponential)
+4. [Gamma](#gamma)
+5. [Geometric](#geometric)
+6. [Normal](#normal)
+7. [Poisson](#poisson)
+8. [Uniform](#uniform)
+
 ---
 
 # Density Function Types
@@ -65,6 +77,10 @@ This wiki is written to the best of my ability/understanding. You can check the 
 Functions that directly output coordinate values or create gradients along coordinate axes.
 
 ### X-Coord
+
+**Inputs:**
+
+- `N/A`
 
 **Output:**  
 The exact x-coordinate at that position in the world
@@ -80,6 +96,10 @@ The exact x-coordinate at that position in the world
 ---
 
 ### Y-Coord
+
+**Inputs:**
+
+- `N/A`
 
 **Output:**  
 The exact y-coordinate at that position in the world
@@ -97,6 +117,10 @@ _Note that this can be done using the vanilla `"minecraft:y"` density function, 
 ---
 
 ### Z-Coord
+
+**Inputs:**
+
+- `N/A`
 
 **Output:**  
 The exact z-coordinate at that position in the world
@@ -929,7 +953,7 @@ Output is value noise generated at the current position according to the input p
 <details>
 <summary><code>sampler</code></summary>
 
-The `sampler` field is the primary source of randomness for the `value_noise`, it is the value sampled from at the given position in the grid cell defined by the `size` fields. There are many different types of `RandomSampler` that can be used for the source of RNG, and I will not go into detail here about them though...
+The `sampler` field is the primary source of randomness for the `value_noise`, it is the value sampled from at the given position in the grid cell defined by the `size` fields. There are many different types of `RandomSampler` that can be used for the source of RNG, and I will not go into detail here about them though... visit [Random Samplers](#random-sampler-types) for more details.
 
 </details>
 
@@ -1095,6 +1119,179 @@ Whenever this density function is first encountered, a message is printed to the
   "argument": "minecraft:overworld/erosion",
   "warm_up": 50000,
   "iterations": 10000000
+}
+```
+
+---
+
+# Random Sampler Types   
+These produce randomly sampled values based on their `type`, and designed to be used in implementations of `NoiseDensityFunctions`, such as `value_noise`'s `sampler` field. Most of them internally use smart optimizations, but there is definitely significant performance variance with them, depending on their inputs. If you have any suggestions, file an issue report (or make a PR if you are really dedicated :P)
+
+### Beta
+
+**Inputs:**
+
+- `alpha:` Double `>0`
+- `beta:` Double `>0`
+
+**Output:**  
+Produces sampled values from a [Beta Distribution](https://en.wikipedia.org/wiki/Beta_distribution)
+
+**Example:**
+
+```json
+{
+  "type": "moredfs:beta",
+  "alpha": 1.0,
+  "beta": 0.2
+}
+```
+
+---
+
+### Binomial
+
+**Inputs:**
+
+- `trials:` Integer in the range [`0`, `1,000,000`]
+- `probability:` Double in the range [`0.0`, `1.0`]
+
+**Output:**  
+Produces sampled values from a [Binomial Distribution](https://en.wikipedia.org/wiki/Binomial_distribution)
+
+**Example:**
+
+```json
+{
+  "type": "moredfs:binomial",
+  "trials": 20,
+  "probability": 0.1
+}
+```
+
+---
+
+### Exponential
+
+**Inputs:**
+
+- `lambda:` Double `>0`
+
+**Output:**  
+Produces sampled values from an [Exponential Distribution](https://en.wikipedia.org/wiki/Exponential_distribution)
+
+**Example:**
+
+```json
+{
+  "type": "moredfs:exponential",
+  "lambda": 0.33
+}
+```
+
+---
+
+### Gamma
+
+**Inputs:**
+
+- `shape:` Double `>0`
+- `scale:` Double
+
+**Output:**  
+Produces sampled values from a [Gamma Distribution](https://en.wikipedia.org/wiki/Gamma_distribution)
+
+**Example:**
+
+```json
+{
+  "type": "moredfs:gamma",
+  "shape": 0.5
+  "scale": 0.1
+}
+```
+
+---
+
+### Geometric
+
+**Inputs:**
+
+- `probability:` Double on the range (`0.0`, `1.0`]
+
+**Output:**  
+Produces sampled values from a [Geometric Distribution](https://en.wikipedia.org/wiki/Geometric_distribution)
+
+**Example:**
+
+```json
+{
+  "type": "moredfs:geometric",
+  "probability": 0.2
+}
+```
+
+---
+
+### Normal
+
+**Inputs:**
+
+- `mean:` Double
+- `std_dev:` Double `>0`
+
+**Output:**  
+Produces sampled values from a [Normal Distribution](https://en.wikipedia.org/wiki/Normal_distribution)
+
+**Example:**
+
+```json
+{
+  "type": "moredfs:normal",
+  "mean": 0.5,
+  "std_dev": 0.125
+}
+```
+
+---
+
+### Poisson
+
+**Inputs:**
+
+- `lambda:` Double `>0`
+
+**Output:**  
+Produces sampled values from a [Poisson Distribution](https://en.wikipedia.org/wiki/Poisson_distribution)
+
+**Example:**
+
+```json
+{
+  "type": "moredfs:poisson",
+  "lambda": 1.1
+}
+```
+
+---
+
+### Uniform
+
+**Inputs:**
+
+- `min:` Double
+- `max:` Double `>=min`
+
+**Output:**  
+Produces sampled values from a [Uniform Distribution](https://en.wikipedia.org/wiki/Uniform_distribution)
+
+**Example:**
+
+```json
+{
+  "type": "moredfs:uniform",
+  "min": 0.25,
+  "max": 0.75
 }
 ```
 
