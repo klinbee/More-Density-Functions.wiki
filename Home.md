@@ -1,4 +1,4 @@
-# Introduction: Welcome to the More Density Functions Wiki!
+# Welcome to the More Density Functions Wiki!
 
 This mod adds in several unique density function types that lets you accomplish more than the vanillDensity Function types allow you to do.
 
@@ -6,7 +6,7 @@ The namespace used for all of these is `moredfs`, and will be referenced repeate
 
 ### Notice:
 
-This wiki is written to the best of my ability/understanding. You can check the source code to verify everything. The names of the density function types are defined in main-entry point for their respective versions (e.g. `MoreDensityFunctionsFabric`). The density function’s logic is defined in their respective class files in the `densityfunctions` package in `common`. If you find any correctness issues in either the code or wiki, make an issue report please!
+This wiki is written to the best of my ability/understanding. You can check the source code to verify everything (on their respective branches). The names of the density function types are defined in main-entry point for their respective versions (e.g. `MoreDensityFunctionsFabric`). The density function’s logic is defined in their respective class files in the `densityfunctions` package in `common`. If you find any correctness issues in either the code or wiki, make an issue report please!
 
 ### Wiki Status: Up to Date! (2.0.0)
 
@@ -777,7 +777,7 @@ All values output are the input with the tangent function applied to them (in ra
   - `persistence:` Double
 
 **Output:**  
-Output is value noise generated at the current position according to the input Inputs.
+Output is value noise generated at the current position according to the input parameters.
 
 The `sampler` field is the primary source of randomness for the `value_noise`, it is the value sampled from at the given position in the grid cell defined by the `size` fields. There are many different types of `RandomSampler` that can be used for the source of RNG, and I will not go into detail here about them though...
 
@@ -787,7 +787,12 @@ The `interpolation` field determines the blending used between noise cells for t
 
 The `salt` field is used to further increment the RNG seed for `value_noise`. The guarantee I am giving you with `salt` is that changing it even by `1` will result in a completely new RNG seed (with very little correlation) used for that `value_noise` instance, _even if all the other Inputs are identical._ You will typically not need to use this except in one of the following scenarios: say you wanted to use a `value_noise` for a biome parameter, and then you liked that distribution and scale so much, that you wanted to use it for another biome parameter. If you leave the salt at the default, `0`, for both values, you would find out you have _identical noise_ for both Inputs, which is _not ideal_. The way vanilla gets around this with their implementation of `noise` is by 1. requiring noises to be defined in their own, separate file, which means that every noise will 2. have a file name that is used for the hashing of the RNG seed. Effectively, their `salt` field, is the `noise.json` file name. _That_ is why we need `salt`.
 
-The `extra_octaves` field is an incredibly useful shortcut to adding variation/complexity to the `value_noise`. If you unfamiliar with noise terms like `extra_octaves`, `lacunarity`, and `persistence`, don't worry, they are actually pretty simple! All they do is add additional _layers_ of the same noise on top of itself. I think it is easiest to show this with an example. Say we have the following `value_noise` implementation:
+The `extra_octaves` field is an incredibly useful shortcut to adding variation/complexity to the `value_noise`. If you unfamiliar with noise terms like `extra_octaves`, `lacunarity`, and `persistence`, don't worry, they are actually pretty simple! All they do is add additional _layers_ of the same noise on top of itself.
+
+<summary>I think it is easiest to show this with an example.</summary>
+
+[
+Say we have the following `value_noise` implementation:
 
 ```json
 {
@@ -873,6 +878,7 @@ We can simply the example above by doing:
 ```
 
 And if we just change `count` to `2`, we can add another layer at the Inputs we mentioned (`size_x/y/z = 8` and `mul` by `0.25`). Changing `count` to `0` is allowed as an easy way to toggle off `extra_octaves` for dev testing, without having to delete the `extra_octaves` field constantly...
+]
 
 **Example:**
 
