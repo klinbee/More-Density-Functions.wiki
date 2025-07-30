@@ -13,6 +13,7 @@ This wiki is written to the best of my ability/understanding. You can check the 
 ---
 
 ## Table of Contents
+
 **Click any name to jump to its documentation!**
 
 **[Density Functions:](#density-function-types)**
@@ -862,13 +863,13 @@ Functions that perform calculus operations like derivatives and gradient calcula
 
 - `argument:` DensityFunction
 - `component_x:` An Optional DerivativeComponent\*
-  - `step:` Integer
+  - `step:` Integer `>0`
   - `direction:` DensityFunction
 - `component_y:` An Optional DerivativeComponent\*
-  - `step:` Integer
+  - `step:` Integer `>0`
   - `direction:` DensityFunction
 - `component_z:` An Optional DerivativeComponent\*
-  - `step:` Integer
+  - `step:` Integer `>0`
   - `direction:` DensityFunction
 
 \*Note: Although they are all Optional, at least one must be defined.
@@ -896,9 +897,9 @@ The directional derivative of the input function in the specified direction
 **Inputs:**
 
 - `argument:` DensityFunction
-- `step_x:` An Optional Integer\*
-- `step_y:` An Optional Integer\*
-- `step_z:` An Optional Integer\*
+- `step_x:` An Optional Integer `>0`\*
+- `step_y:` An Optional Integer `>0`\*
+- `step_z:` An Optional Integer `>0`\*
 
 \*Note: Although they are all Optional, at least one must be defined.
 
@@ -1143,7 +1144,8 @@ Whenever this density function is first encountered, a message is printed to the
 
 ---
 
-# Random Sampler Types   
+# Random Sampler Types
+
 These produce randomly sampled values based on their `type`, and designed to be used in implementations of `NoiseDensityFunctions`, such as `value_noise`'s `sampler` field. Most of them internally use smart optimizations, but there is definitely significant performance variance with them, depending on their inputs. If you have any suggestions, file an issue report (or make a PR if you are really dedicated :P)
 
 ### Beta
