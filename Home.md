@@ -171,7 +171,7 @@ Creates a gradient along the x-axis, identically to the `y_clamped_gradient` van
 - `to_value:` Double in the range [`-10,000,000`, `10,000,000`]
 
 **Output:**  
-Creates a gradient along the z-axis, identically to the `y_clamped_gradient` vanilla Density Function
+Creates a gradient along the z-axis, identically to the `y_clamped_gradient` vanilla DensityFunction
 
 **Example:**
 
@@ -214,7 +214,7 @@ Functions that perform trigonometric operations (sine, cosine, tangent) and thei
 
 **Inputs:**
 
-- `argument:` Density Function
+- `argument:` DensityFunction
 
 **Output:**  
 All values output are the input with the arc cosine function applied to them (returns radians)
@@ -234,7 +234,7 @@ All values output are the input with the arc cosine function applied to them (re
 
 **Inputs:**
 
-- `argument:` Density Function
+- `argument:` DensityFunction
 
 **Output:**  
 All values output are the input with the arc sine function applied to them (returns radians)
@@ -254,7 +254,7 @@ All values output are the input with the arc sine function applied to them (retu
 
 **Inputs:**
 
-- `argument:` Density Function
+- `argument:` DensityFunction
 
 **Output:**  
 All values output are the input with the arc tangent function applied to them (returns radians)
@@ -274,7 +274,7 @@ All values output are the input with the arc tangent function applied to them (r
 
 **Inputs:**
 
-- `argument:` Density Function
+- `argument:` DensityFunction
 
 **Output:**  
 All values output are the input with the cosine function applied to them (in radians)
@@ -294,7 +294,7 @@ All values output are the input with the cosine function applied to them (in rad
 
 **Inputs:**
 
-- `argument:` Density Function
+- `argument:` DensityFunction
 
 **Output:**  
 All values output are the input with the sine function applied to them (in radians)
@@ -314,7 +314,7 @@ All values output are the input with the sine function applied to them (in radia
 
 **Inputs:**
 
-- `argument:` Density Function
+- `argument:` DensityFunction
 
 **Output:**  
 All values output are the input with the tangent function applied to them (in radians)
@@ -334,8 +334,8 @@ All values output are the input with the tangent function applied to them (in ra
 
 **Inputs:**
 
-- `argument1:` Density Function
-- `argument2:` Density Function
+- `argument1:` DensityFunction
+- `argument2:` DensityFunction
 
 **Output:**  
 Given the coordinate system, `argument1`, and `argument2`, the output is the angle (in radians) between the position formed by `(argument1, argument2)` relative to the origin `(0, 0)` through `atan2(argument1, argument2)`
@@ -360,11 +360,11 @@ Functions that perform basic mathematical operations like addition, subtraction,
 
 **Inputs:**
 
-- `numerator:` Density Function
-- `denominator:` Density Function
+- `numerator:` DensityFunction
+- `denominator:` DensityFunction
 - `max_output:` Double
 - `min_output:` Double
-- `error_argument:` Density Function
+- `error_argument:` DensityFunction
 
 **Output:**  
 Output is the `numerator` field divided by the `denominator` field. If the output is greater than the `max_output`, `max_output` is output instead. If the output is less than the `min_output`, `min_output` is output. If the `denominator` input is zero, `error_argument` is output instead.
@@ -388,11 +388,11 @@ Output is the `numerator` field divided by the `denominator` field. If the outpu
 
 **Inputs:**
 
-- `numerator:` Density Function
-- `denominator:` Density Function
+- `numerator:` DensityFunction
+- `denominator:` DensityFunction
 - `max_output:` Double
 - `min_output:` Double
-- `error_argument:` Density Function
+- `error_argument:` DensityFunction
 
 **Output:**  
 Output is the `numerator` field divided by the `denominator` field with flooring applied. If the output is greater than the `max_output`, `max_output` is output instead. If the output is less than the `min_output`, `min_output` is output. If the `denominator` is zero, the `error_argument` is output instead.
@@ -416,9 +416,9 @@ Output is the `numerator` field divided by the `denominator` field with flooring
 
 **Inputs:**
 
-- `numerator:` Density Function
-- `denominator:` Density Function
-- `error_argument:` Density Function
+- `numerator:` DensityFunction
+- `denominator:` DensityFunction
+- `error_argument:` DensityFunction
 
 **Output:**  
 Output is the floor'd remainder of the `numerator` field divided by the `denominator` field. If the `divisor` field is zero, `error_argument` is output instead
@@ -442,9 +442,9 @@ Output is the floor'd remainder of the `numerator` field divided by the `denomin
 
 **Inputs:**
 
-- `numerator:` Density Function
-- `denominator:` Density Function
-- `error_argument:` Density Function
+- `numerator:` DensityFunction
+- `denominator:` DensityFunction
+- `error_argument:` DensityFunction
 
 **Output:**  
 Output is the IEEE remainder of the `dividend` field divided by the `divisor` field
@@ -466,9 +466,9 @@ Output is the IEEE remainder of the `dividend` field divided by the `divisor` fi
 
 **Inputs:**
 
-- `numerator:` Density Function
-- `denominator:` Density Function
-- `error_argument:` Density Function
+- `numerator:` DensityFunction
+- `denominator:` DensityFunction
+- `error_argument:` DensityFunction
 
 **Output:**  
 Output is the remainder of the `numerator` field divided by the `denominator` field
@@ -490,7 +490,7 @@ Output is the remainder of the `numerator` field divided by the `denominator` fi
 
 **Inputs:**
 
-- `argument:` Density Function
+- `argument:` DensityFunction
 
 **Output:**  
 All values output are the input multiplied by -1.
@@ -512,11 +512,11 @@ _Note that this can be done using the vanilla using a `"minecraft:mul"` with `-1
 
 **Inputs:**
 
-- `base:` Density Function
-- `exponent:` Density Function
+- `base:` DensityFunction
+- `exponent:` DensityFunction
 - `max_output:` Double
 - `min_output:` Double
-- `error_argument:` Density Function
+- `error_argument:` DensityFunction
 
 **Output:**  
 Output is the `base` field raised to the power of the `exponent` field
@@ -540,10 +540,10 @@ Output is the `base` field raised to the power of the `exponent` field
 
 **Inputs:**
 
-- `argument:` Density Function
+- `argument:` DensityFunction
 - `max_output:` Double
 - `min_output:` Double
-- `error_argument:` Density Function
+- `error_argument:` DensityFunction
 
 **Output:**  
 Output is the inverse of the `argument` field (E.g. 2 -> 0.5). If the output is greater than the `max_output`, `max_output` is output instead. If the output is less than the `min_output`, `min_output` is output. If the `input` is zero, the `error_argument` is output instead
@@ -566,9 +566,9 @@ Output is the inverse of the `argument` field (E.g. 2 -> 0.5). If the output is 
 
 **Inputs:**
 
-- `numerator:` Density Function
-- `denominator:` Density Function
-- `error_argument:` Density Function
+- `numerator:` DensityFunction
+- `denominator:` DensityFunction
+- `error_argument:` DensityFunction
 
 **Output:**  
 Output is the remainder of the `numerator` field divided by the `denominator` field
@@ -590,7 +590,7 @@ Output is the remainder of the `numerator` field divided by the `denominator` fi
 
 **Inputs:**
 
-- `argument:` Density Function
+- `argument:` DensityFunction
 
 **Output:**  
 All values output are the input with the Square Root function applied to them
@@ -610,8 +610,8 @@ All values output are the input with the Square Root function applied to them
 
 **Inputs:**
 
-- `argument1:` Density Function
-- `argument2:` Density Function
+- `argument1:` DensityFunction
+- `argument2:` DensityFunction
 
 **Output:**  
 Output is equal to `argument1` - `argument2`
@@ -638,9 +638,9 @@ Functions that perform logarithmic operations with various bases.
 
 **Inputs:**
 
-- `argument:` Density Function
-- `base:` Density Function
-- `error_argument:` Density Function
+- `argument:` DensityFunction
+- `base:` DensityFunction
+- `error_argument:` DensityFunction
 
 **Output:**  
 All values output are the logarithm of the argument in the specified base
@@ -662,8 +662,8 @@ All values output are the logarithm of the argument in the specified base
 
 **Inputs:**
 
-- `argument:` Density Function
-- `error_argumenr:` Density Function
+- `argument:` DensityFunction
+- `error_argumenr:` DensityFunction
 
 **Output:**  
 All values output are the base-2 logarithm of the input
@@ -684,8 +684,8 @@ All values output are the base-2 logarithm of the input
 
 **Inputs:**
 
-- `argument:` Density Function
-- `error_argument:` Density Function
+- `argument:` DensityFunction
+- `error_argument:` DensityFunction
 
 **Output:**  
 All values output are the floor of the base-2 logarithm of the input
@@ -706,8 +706,8 @@ All values output are the floor of the base-2 logarithm of the input
 
 **Inputs:**
 
-- `argument:` Density Function
-- `error_argument:` Density Function
+- `argument:` DensityFunction
+- `error_argument:` DensityFunction
 
 **Output:**  
 All values output are the natural logarithm of the input. If input is <= 0, error_output is returned
@@ -732,7 +732,7 @@ Functions that modify values by rounding, clamping, or applying step functions.
 
 **Inputs:**
 
-- `argument:` Density Function
+- `argument:` DensityFunction
 
 **Output:**  
 All values output are rounded-up to the nearest integer value
@@ -752,7 +752,7 @@ All values output are rounded-up to the nearest integer value
 
 **Inputs:**
 
-- `argument:` Density Function
+- `argument:` DensityFunction
 - `min:` Double
 - `max:` Double
 
@@ -776,7 +776,7 @@ All values output are clamped between the min and max values
 
 **Inputs:**
 
-- `argument:` Density Function
+- `argument:` DensityFunction
 
 **Output:**  
 All values output are rounded-down to the nearest integer value
@@ -796,7 +796,7 @@ All values output are rounded-down to the nearest integer value
 
 **Inputs:**
 
-- `argument:` Density Function
+- `argument:` DensityFunction
 
 **Output:**  
 All values output are rounded to the nearest integer value
@@ -816,7 +816,7 @@ All values output are rounded to the nearest integer value
 
 **Inputs:**
 
-- `argument:` Density Function
+- `argument:` DensityFunction
 
 **Output:**  
 All values output are the input with the sigmoid function applied, creating an S-shaped curve
@@ -836,7 +836,7 @@ All values output are the input with the sigmoid function applied, creating an S
 
 **Inputs:**
 
-- `argument:` Density Function
+- `argument:` DensityFunction
 
 **Output:**  
 All values output are the input with the Signum function applied (`x<0 -> -1, x=0 -> 0, x>0 -> 1`).
@@ -860,7 +860,7 @@ Functions that perform calculus operations like derivatives and gradient calcula
 
 **Inputs:**
 
-- `argument:` Density Function
+- `argument:` DensityFunction
 
 **Output:**  
 The directional derivative of the input function in the specified direction
@@ -880,9 +880,9 @@ The directional derivative of the input function in the specified direction
 
 **Inputs:**
 
-- `argument_x:` Density Function
-- `argument_y:` Density Function
-- `argument_z:` Density Function
+- `argument_x:` DensityFunction
+- `argument_y:` DensityFunction
+- `argument_z:` DensityFunction
 
 **Output:**  
 The magnitude of the gradient vector formed by the three input components
@@ -906,10 +906,10 @@ Functions that modify the spatial evaluation of other density functions.
 
 **Inputs:**
 
-- `argument:` Density Function
-- `shift_x:` Density Function
-- `shift_y:` Density Function
-- `shift_z:` Density Function
+- `argument:` DensityFunction
+- `shift_x:` DensityFunction
+- `shift_y:` DensityFunction
+- `shift_z:` DensityFunction
 
 **Output:**  
 Output is the output of the `argument` density function at the new shifted position, which is the current position shifted `shift_x` blocks in the x-axis, shifted `shift_y` blocks in the y-axis, and shifted `shift_z` blocks in the z-axis
@@ -1104,7 +1104,7 @@ Functions that provide utility features like profiling and performance analysis.
 
 **Inputs:**
 
-- `argument:` Density Function
+- `argument:` DensityFunction
 - `warm_up:` Integer `>=0`
 - `iterations:` Integer `>=0`
 
