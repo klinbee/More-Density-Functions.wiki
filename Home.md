@@ -23,7 +23,7 @@ This wiki is written to the best of my ability/understanding. You can check the 
 4. [Ceil](#ceil)
 5. [Clamp](#clamp)
 6. [Cosine](#cosine)
-7. [Directional Derivative](#directional-derivative)
+7. [Derivative](#derivative)
 8. [Divide](#divide)
 9. [Floor](#floor)
 10. [Floor Divide](#floor-divide)
@@ -856,11 +856,22 @@ All values output are the input with the Signum function applied (`x<0 -> -1, x=
 
 Functions that perform calculus operations like derivatives and gradient calculations.
 
-### Directional Derivative
+### Derivative
 
 **Inputs:**
 
 - `argument:` DensityFunction
+- `component_x:` An Optional DerivativeComponent\*
+  - `step:` Integer
+  - `direction:` DensityFunction
+- `component_y:` An Optional DerivativeComponent\*
+  - `step:` Integer
+  - `direction:` DensityFunction
+- `component_z:` An Optional DerivativeComponent\*
+  - `step:` Integer
+  - `direction:` DensityFunction
+
+\*Note: Although they are all Optional, at least one must be defined.
 
 **Output:**  
 The directional derivative of the input function in the specified direction
@@ -870,7 +881,11 @@ The directional derivative of the input function in the specified direction
 ```json
 {
   "type": "moredfs:derivative",
-  "argument": "minecraft:overworld/erosion"
+  "argument": "minecraft:overworld/erosion",
+  "component_x": {
+    "step": 128,
+    "direction": "minecraft:overworld/continents"
+  }
 }
 ```
 
@@ -880,9 +895,12 @@ The directional derivative of the input function in the specified direction
 
 **Inputs:**
 
-- `argument_x:` DensityFunction
-- `argument_y:` DensityFunction
-- `argument_z:` DensityFunction
+- `argument:` DensityFunction
+- `step_x:` An Optional Integer\*
+- `step_y:` An Optional Integer\*
+- `step_z:` An Optional Integer\*
+
+\*Note: Although they are all Optional, at least one must be defined.
 
 **Output:**  
 The magnitude of the gradient vector formed by the three input components
@@ -892,7 +910,8 @@ The magnitude of the gradient vector formed by the three input components
 ```json
 {
   "type": "moredfs:gradient_magnitude",
-  "argument": "minecraft:overworld/erosion"
+  "argument": "minecraft:overworld/erosion",
+  "step_x": 10
 }
 ```
 
@@ -942,7 +961,7 @@ Functions that generate various types of noise for procedural generation.
 - `size_z:` Integer `>=0`
 - `interpolation:` String of either `"none"`, `"lerp"`, or `"smoothstep"`
 - `salt:` An Optional Integer, defaults to = `0`
-- `extra_octaves:` An Optional ExtraOctaves
+- `extra_octaves:` An Optional ExtraOctaves, defaults to ExtraOctaves{count: 0, ..}
   - `count:` Integer `>=0`
   - `lacunarity:` Double
   - `persistence:` Double
