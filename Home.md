@@ -21,42 +21,43 @@ This wiki is written to the best of my ability/understanding. You can check the 
 1. [Arc Cosine](#arc-cosine)
 2. [Arc Sine](#arc-sine)
 3. [Arc Tangent](#arc-tangent)
-4. [Ceil](#ceil)
-5. [Clamp](#clamp)
-6. [Cosine](#cosine)
-7. [Derivative](#derivative)
-8. [Divide](#divide)
-9. [Floor](#floor)
-10. [Floor Divide](#floor-divide)
-11. [Floor Modulo](#floor-modulo)
-12. [Gradient Magnitude](#gradient-magnitude)
-13. [IEEE Remainder](#ieee-remainder)
-14. [Log](#log)
-15. [Log2](#log2)
-16. [Log2 Floor](#log2-floor)
-17. [Modulo](#modulo)
-18. [Natural Log](#natural-log)
-19. [Negate](#negate)
-20. [Polar Coordinates](#polar-coordinates)
-21. [Power](#power)
-22. [Profiler](#profiler)
-23. [Reciprocal](#reciprocal)
-24. [Remainder](#remainder)
-25. [Round](#round)
-26. [Shift](#shift)
-27. [Sigmoid](#sigmoid)
-28. [Signum](#signum)
-29. [Sine](#sine)
-30. [Square Root](#square-root)
-31. [Subtract](#subtract)
-32. [Tangent](#tangent)
-33. [Value Noise](#value-noise)
-34. [Vector Angle](#vector-angle)
-35. [X-Coord](#x-coord)
-36. [X Clamped Gradient](#x-clamped-gradient)
-37. [Y-Coord](#y-coord)
-38. [Z-Coord](#z-coord)
-39. [Z Clamped Gradient](#z-clamped-gradient)
+4. [Cache](#cache)
+5. [Ceil](#ceil)
+6. [Clamp](#clamp)
+7. [Cosine](#cosine)
+8. [Derivative](#derivative)
+9. [Divide](#divide)
+10. [Floor](#floor)
+11. [Floor Divide](#floor-divide)
+12. [Floor Modulo](#floor-modulo)
+13. [Gradient Magnitude](#gradient-magnitude)
+14. [IEEE Remainder](#ieee-remainder)
+15. [Log](#log)
+16. [Log2](#log2)
+17. [Log2 Floor](#log2-floor)
+18. [Modulo](#modulo)
+19. [Natural Log](#natural-log)
+20. [Negate](#negate)
+21. [Polar Coordinates](#polar-coordinates)
+22. [Power](#power)
+23. [Profiler](#profiler)
+24. [Reciprocal](#reciprocal)
+25. [Remainder](#remainder)
+26. [Round](#round)
+27. [Shift](#shift)
+28. [Sigmoid](#sigmoid)
+29. [Signum](#signum)
+30. [Sine](#sine)
+31. [Square Root](#square-root)
+32. [Subtract](#subtract)
+33. [Tangent](#tangent)
+34. [Value Noise](#value-noise)
+35. [Vector Angle](#vector-angle)
+36. [X-Coord](#x-coord)
+37. [X Clamped Gradient](#x-clamped-gradient)
+38. [Y-Coord](#y-coord)
+39. [Z-Coord](#z-coord)
+40. [Z Clamped Gradient](#z-clamped-gradient)
 
 **[Random Samplers:](#random-sampler-types)**
 
@@ -1118,7 +1119,25 @@ And if we just change `count` to `2`, we can add another layer at the Inputs we 
 
 ## Utility Functions
 
-Functions that provide utility features like profiling and performance analysis.
+Functions that provide utility features like caching and profiling.
+
+### Cache
+
+**Inputs:**
+
+- `argument:` DensityFunction
+
+**Output:**  
+The value of `argument` at that position. If it is the first time that position is used, it performs the calculation of `argument` and then stores it in a cache. If the position is used again, it uses the cache for the value instead.
+
+**Example:**
+
+```json
+{
+  "type": "moredfs:cache",
+  "argument": "minecraft:overworld/erosion"
+}
+```
 
 ### Profiler
 
