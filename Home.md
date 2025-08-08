@@ -305,7 +305,7 @@ All values output are the input with the sine function applied to them (in radia
 
 ```json
 {
-  "type": "moredfs:sin",
+  "type": "moredfs:sine", // NOTE: it is currently `moredfs:sine` not `moredfs:sin` due to a typo in the code, this will change upon 2.2.0's release
   "argument": "minecraft:overworld/erosion"
 }
 ```
