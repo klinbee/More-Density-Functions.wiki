@@ -58,7 +58,7 @@ This wiki is written to the best of my ability/understanding. You can check the 
 1. [Sigmoid](#sigmoid)
 1. [Signum](#signum)
 1. [Sine](#sine)
-1. [Single Channel Image Tessellation](#single-channel-image-tessellation)
+1. [Single Channel Image Tessellation](#single-channel-image-tessellation-scit)
 1. [Square Root](#square-root)
 1. [Subtract](#subtract)
 1. [Tangent](#tangent)
