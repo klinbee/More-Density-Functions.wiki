@@ -3,7 +3,7 @@ This page is the *somewhat* complete version history for More Density Functions 
 
 The surface level changes should be fine, but the Internal Code Changes will likely be more extensive, and thus, is more likely to be less complete.
 
-### Wiki Status: Up to Date! (2.2.0)
+### Wiki Status: 2.2.0
 
 ## History
 <details>
@@ -49,6 +49,8 @@ The surface level changes should be fine, but the Internal Code Changes will lik
   - `error_argument` has been replaced with the `moredfs:or_else` density function, which will use the `fallback` argument in the case that `argument` returns a non-finite double (e.g. `NaN`, `∞`, `-∞`)
 - Fixed `moredfs:profiler` from starting multiple `profiles` of the same function
 - Removed `moredfs:cache` because it was 1. broken, 2. causing memory leaks, 3. hard to implement within Minecraft's existing cache system
+- Changed `RandomSamplers` to no longer be use the `moredfs` namespace (e.g. `moredfs:normal` is now just `normal`)
+- Added new `DistanceMetrics`, which can be used with `moredfs:distance` and will likely have future use as well (look at you, Worley!)
 - <details>
    <summary><b>Internal Code Changes</b></summary>
 
