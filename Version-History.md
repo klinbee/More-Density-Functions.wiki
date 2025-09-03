@@ -47,6 +47,7 @@ The surface level changes should be fine, but the Internal Code Changes will lik
 - Removed `min_output`, `max_output`, and `error_argument` fields from *every* density function that used them (e.g. `moredfs:div`, `moredfs:reciprocal`, `moredfs:tan`, `moredfs:floor_mod`, etc.)
   - `min_output` and `max_output` can be replaced with the vanilla `minecraft:min` and `minecraft:max` density functions
   - `error_argument` has been replaced with the `moredfs:or_else` density function, which will use the `fallback` argument in the case that `argument` returns a non-finite double (e.g. `NaN`, `∞`, `-∞`)
+- Changed `moredfs:floor_mod` and `moredfs:floor_div` implementations from using `StrictMath` and `int`s to `double` based implementations that don’t throw errors
 - Fixed `moredfs:profiler` from starting multiple `profiles` of the same function
 - Removed `moredfs:cache` because it was 1. broken, 2. causing memory leaks, 3. hard to implement within Minecraft's existing cache system
 - Changed `RandomSamplers` to no longer be use the `moredfs` namespace (e.g. `moredfs:normal` is now just `normal`)
