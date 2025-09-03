@@ -1,6 +1,8 @@
 # Version History
 This page is the *somewhat* complete version history for More Density Functions (Starting at 2.1.0 for now, will be updated to be more inclusive later...)
 
+It will also include a migrating tips section which functions as a tl;dr checklist for changes between versions.
+
 The surface level changes should be fine, but the Internal Code Changes will likely be more extensive, and thus, is more likely to be less complete.
 
 ### Wiki Status: 2.2.0
@@ -8,6 +10,29 @@ The surface level changes should be fine, but the Internal Code Changes will lik
 ## History
 <details>
 <summary><h2>2.2.0</h2></summary>
+
+- <details>
+   <summary><b>Migration Checklist</b></summary>
+
+   - Breaking Changes:
+      - `moredfs:sine` is now `moredfs:sin`
+      - `RandomSamplers` no longer be use the `moredfs` namespace (e.g. `moredfs:normal` is now just `normal`)
+      - `moredfs:cache` has been removed (it was also causing a memory leak, so really this is for your benefit :skull:)
+   - Implementation Changes:
+      - `min_output`, `max_output`, and `error_argument` fields are no longer supported
+        - This was mainly for speed and modularity
+        - You can wrap it in `moredfs:or_else` to handle non-finite `double` values (e.g. `NaN`, `∞`, `-∞`)
+        - You can use the vanilla `minecraft:min`, `minecraft:max`, or `moredfs:clamp` functions to handle `min_output` and `max_output` functionality
+        - See the full changelog for the list of affected functions...
+      - `moredfs:floor_mod` uses a different algorithm, it should be *better*, but it may be different than the exact use you were using for it (no longer floors inputs)
+      - `moredfs:floor_div` uses a different algorithm as well, same issue
+    - Suggested Changes:
+      - `moredfs:radius`, `moredfs:radius_3d`, and `moredfs:distance` can serve as quicker and more efficient implementations of previous hardcoded distance functions
+      - `moredfs:cbrt` is a more efficient version of a cube root function without using `StrictMath.pow()`
+      - `moredfs:mod` can replace handmade modulo implementations using `moredfs:rem`
+      - `moredfs:cosh`, `moredfs:sinh`, and `moredfs:tanh` can replace handmade implementations of these functions using Euler's number identities
+
+  </details>
 
 - Changed `moredfs:sine` to `moredfs:sin` for consistency across other trig functions
 - Added new density functions
@@ -44,9 +69,23 @@ The surface level changes should be fine, but the Internal Code Changes will lik
    - `moredfs:asin`
    - `moredfs:gradient_magnitude`
    - `moredfs:ieee_rem`
-- Removed `min_output`, `max_output`, and `error_argument` fields from *every* density function that used them (e.g. `moredfs:div`, `moredfs:reciprocal`, `moredfs:tan`, `moredfs:floor_mod`, etc.)
+- Removed `min_output`, `max_output`, and `error_argument` fields from *every* density function that used them
   - `min_output` and `max_output` can be replaced with the vanilla `minecraft:min` and `minecraft:max` density functions
   - `error_argument` has been replaced with the `moredfs:or_else` density function, which will use the `fallback` argument in the case that `argument` returns a non-finite double (e.g. `NaN`, `∞`, `-∞`)
+  - Affected Functions:
+    - `moredfs:div`
+    - `moredfs:floor_div`
+    - `moredfs:power`
+    - `moredfs:floor_mod`
+    - `moredfs:rem`
+    - `moredfs:ieee_rem`
+    - `moredfs:sqrt`
+    - `moredfs:tan`
+    - `moredfs:reciprocal`
+    - `moredfs:log`
+    - `moredfs:ln`
+    - `moredfs:log2`
+    - `moredfs:log2_floor`
 - Changed `moredfs:floor_mod` and `moredfs:floor_div` implementations from using `StrictMath` and `int`s to `double` based implementations that don’t throw errors
 - Fixed `moredfs:profiler` from starting multiple `profiles` of the same function
 - Removed `moredfs:cache` because it was 1. broken, 2. causing memory leaks, 3. hard to implement within Minecraft's existing cache system
