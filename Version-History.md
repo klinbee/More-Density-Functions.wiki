@@ -5,10 +5,29 @@ It will also include a migrating tips section which functions as a tl;dr checkli
 
 The surface level changes should be fine, but the Internal Code Changes will likely be more extensive, and thus, is more likely to be less complete.
 
-### Wiki Status: 2.2.0
+### Wiki Status: 2.2.1
 
 ## History
 <details>
+<summary><h2>2.2.1</h2></summary>
+
+- <details>
+   <summary><b>Migration Checklist</b></summary>
+
+   - Implementation Changes:
+      - `moredfs:single_channel_image_tessellation` is now properly outputs in the range `[0,255]` rather than `[-128,127]`, so if you *somehow* were using this, it is fixed and you should modify any implementations you used for it (I **highly** doubt this)
+
+  </details>
+
+- See `Migration Checklist`
+- <details>
+   <summary><b>Internal Code Changes</b></summary>
+
+   - `&& 0xFF` bit mask (conversion from `i8`, Java's default int range for `byte` to `u8`, properly representing `[0, 255]` luminance
+  </details>
+</details>
+<details>
+
 <summary><h2>2.2.0</h2></summary>
 
 - <details>
