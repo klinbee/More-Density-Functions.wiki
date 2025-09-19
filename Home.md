@@ -8,7 +8,7 @@ The namespace used for all of these is `moredfs`, and will be referenced repeate
 
 This wiki is written to the best of my ability/understanding. You can check the source code to verify everything (on their respective branches). The names of the density function types are defined in main-entry point for their respective versions (e.g. `MoreDensityFunctionsFabric`). The density function's logic is defined in their respective class files in the `densityfunctions` package in `common`. If you find any correctness issues in either the code or wiki, make an issue report please!
 
-### Wiki Status: 2.2.0
+### Wiki Status: 2.2.1
 
 ---
 
