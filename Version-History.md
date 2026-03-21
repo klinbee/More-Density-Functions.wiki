@@ -9,6 +9,25 @@ The surface level changes should be fine, but the Internal Code Changes will lik
 
 ## History
 <details>
+<summary><h2>2.3.0 (WIP) </h2></summary>
+
+- <details>
+   <summary><b>Migration Checklist</b></summary>
+
+   - Implementation Changes:
+      - blegh
+
+  </details>
+
+- See `Migration Checklist`
+- <details>
+   <summary><b>Internal Code Changes</b></summary>
+
+   - I don't want to do this rn :smile: 
+  </details>
+</details>
+<details>
+
 <summary><h2>2.2.1</h2></summary>
 
 - <details>
