@@ -285,7 +285,8 @@ The distance, based on the `distance_metric`, between the n-dimensional point sa
   "distance_metric": {
     "type": "euclidean"
   }
-  "points1": [{"type": "moredfs:x"}, {"type": "moredfs:z"}]
+  "points1": [{"type": "moredfs:x"}],
+  "points2": [{"type": "moredfs:z"}] 
 }
 ```
 
