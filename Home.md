@@ -1117,7 +1117,7 @@ Output is the output of the `argument` density function at the new shifted posit
 ```json
 {
   "type": "moredfs:shift",
-  "input": "minecraft:overworld/erosion",
+  "argument": "minecraft:overworld/erosion",
   "shift_x": "minecraft:overworld/continents",
   "shift_y": 0,
   "shift_z": 100
