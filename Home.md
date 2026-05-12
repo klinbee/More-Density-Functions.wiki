@@ -1187,7 +1187,7 @@ Say we have the following `value_noise` implementation:
 {
   "type": "moredfs:value_noise",
   "sampler": {
-    "type": "moredfs:normal",
+    "type": "normal",
     "mean": 0,
     "std_dev": 0.125
   },
@@ -1212,7 +1212,7 @@ For us though, if we want to do this without `extra_octaves`, we'd have to do th
   "argument1": {
     "type": "moredfs:value_noise",
     "sampler": {
-      "type": "moredfs:normal",
+      "type": "normal",
       "mean": 0,
       "std_dev": 0.125
     },
@@ -1227,7 +1227,7 @@ For us though, if we want to do this without `extra_octaves`, we'd have to do th
     "argument2": {
       "type": "moredfs:value_noise",
       "sampler": {
-        "type": "moredfs:normal",
+        "type": "normal",
         "mean": 0,
         "std_dev": 0.125
       },
@@ -1250,7 +1250,7 @@ We can simply the example above by doing:
 {
   "type": "moredfs:value_noise",
   "sampler": {
-    "type": "moredfs:normal",
+    "type": "normal",
     "mean": 0,
     "std_dev": 0.125
   },
@@ -1276,7 +1276,7 @@ And if we just change `count` to `2`, we can add another layer at the Inputs we 
 {
   "type": "moredfs:value_noise",
   "sampler": {
-    "type": "moredfs:uniform",
+    "type": "uniform",
     "min": 0.2,
     "max": 1.0
   },
