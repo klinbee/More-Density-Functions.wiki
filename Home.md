@@ -9,6 +9,33 @@ The namespace used for all of these is `moredfs`, and will be referenced repeate
 This wiki is written to the best of my ability/understanding. You can check the source code to verify everything (on their respective branches). The names of the density function types are defined in main-entry point for their respective versions (e.g. `MoreDensityFunctionsFabric`). The density function's logic is defined in their respective class files in the `densityfunctions` package in `common`. If you find any correctness issues in either the code or wiki, make an issue report please!
 
 ### Wiki Status: 2.2.1
+my wiki is still hella outta date but here have this, I needed this myself
+
+```
+{
+  "type": "moredfs:voronoi_cells",
+  "value_sampler": { "type": "uniform", "min": -2, "max": 2 },
+  "size_x": 256,
+  "size_y": 384,
+  "size_z": 256,
+  "jitter_sampler": {
+    "x": { "type": "uniform", "min": -25, "max": 25 },
+    "y": { "type": "uniform", "min": 0, "max": 1 },
+    "z": { "type": "uniform", "min": -25, "max": 25 }
+  },
+  "distance_metric": {
+    "type": "euclidean"
+  },
+  "distance_type": "f1",
+  "exact": false,
+  "extra_octaves": {
+    "octaves": 0,
+    "amplitude": 0.5,
+    "frequency": 2.0
+  },
+  "salt": 1337
+}
+```
 
 ---
 
